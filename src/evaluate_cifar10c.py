@@ -28,4 +28,3 @@ def main():
     sc,pr,y=scores(model,loader,a.device,a.method); pred=pr.argmax(1); accepted=sc>=threshold; report={'method':a.method,'threshold_validation_id_95pct':threshold,'severity':a.severity,'accuracy':float((pred==y).mean()),'ece':ece(pr,y),'accepted_coverage':float(accepted.mean()),'accepted_error':float(1-(pred[accepted]==y[accepted]).mean()) if accepted.any() else None}
     out=Path(a.output); out.mkdir(parents=True,exist_ok=True); (out/'metrics.json').write_text(json.dumps(report,indent=2)); print(json.dumps(report,indent=2))
 if __name__=='__main__': main()
-

@@ -1,0 +1,12 @@
+{
+  "python_files_compiled": 24,
+  "parser_inline_comments": "PASS",
+  "parser_missing_file": "PASS",
+  "real_exclusion_list_counts": [
+    23,
+    39
+  ],
+  "risk_curve_and_ties": "PASS",
+  "invalid_curve_rejected": "PASS",
+  "full_unittest_suite": "NOT RUN locally: torch/torchvision, data and CUDA unavailable. Archived remote log separately reports seven tests passed."
+}

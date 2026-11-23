@@ -126,4 +126,3 @@ if __name__ == "__main__":
     print(f"\n{len(results) - n_fail}/{len(results)} checks passed")
     with open("runs/smoke_check.json", "w") as f:
         json.dump(results, f, indent=2)
-

@@ -1,0 +1,51 @@
+{
+  "created_utc": "2026-11-18T13:43:51.830619+00:00",
+  "stage": "Pre3, exploratory single training seed",
+  "variants": [
+    {
+      "name": "ce_control",
+      "method": "ce",
+      "bn": "frozen",
+      "weight": 0.0
+    },
+    {
+      "name": "energy_sequential",
+      "method": "energy",
+      "bn": "sequential",
+      "weight": 0.005
+    },
+    {
+      "name": "energy_frozen",
+      "method": "energy",
+      "bn": "frozen",
+      "weight": 0.005
+    },
+    {
+      "name": "oe_w010",
+      "method": "oe",
+      "bn": "frozen",
+      "weight": 0.1
+    },
+    {
+      "name": "oe_w050",
+      "method": "oe",
+      "bn": "frozen",
+      "weight": 0.5
+    }
+  ],
+  "epochs": 5,
+  "lr": 0.001,
+  "split_seed": 42,
+  "train_seed": 42,
+  "id_split": "45000 train / 3000 development / 2000 calibration; same original 5000 holdout as Pre2",
+  "aux_split": "20% of retained Tiny ImageNet classes held out; split seed 2026",
+  "selection": "CE: highest ID development accuracy, NLL tie break. Others: accuracy >= CE-0.005 and MSP AURC <= CE*1.05; maximize auxiliary-validation MSP AUROC. If no candidate passes, retain best-accuracy candidate but mark failed.",
+  "primary_score": "MSP for model selection and selective prediction; report both MSP and Energy OOD results for every model.",
+  "final_evaluation": "Only after writing selection_lock.json; no subsequent test-driven tuning.",
+  "limitations": [
+    "SVHN/DTD and whole ID validation were observed during Pre2.",
+    "Old FT checkpoints saw all auxiliary classes: auxiliary holdout is not independent for them.",
+    "Single seed: no statistical-significance claims.",
+    "Only 5 added epochs; stronger baseline and multi-seed runs reserved for Pre4."
+  ]
+}

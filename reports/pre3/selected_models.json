@@ -1,0 +1,28 @@
+{
+  "cifar10": {
+    "model": "oe_w050",
+    "score": "msp",
+    "epoch": 5,
+    "checkpoint": "runs/pre3/cifar10-oe_w050/ood_final.pt",
+    "checkpoint_sha256": "00759f06e28c318d0162c4d3671398e5e263efd85411c1f7d1e8cb70e1075c31",
+    "raw_score_threshold": 0.12320609976707154,
+    "threshold_target_id_coverage": 0.95,
+    "classification_temperature": 0.19531390957759015,
+    "score_temperature": 1.0,
+    "id_accuracy": 0.8959,
+    "note": "Class temperature is for probability calibration only; raw OOD score uses the original logits. Research benchmark artifact, not a validated deployment model."
+  },
+  "cifar100": {
+    "model": "oe_w050",
+    "score": "msp",
+    "epoch": 5,
+    "checkpoint": "runs/pre3/cifar100-oe_w050/ood_final.pt",
+    "checkpoint_sha256": "e4fa710f110b97b9fdbe3282a7a17509da04c157c6e9858b212a471ed067cbc4",
+    "raw_score_threshold": 0.01562601147715845,
+    "threshold_target_id_coverage": 0.95,
+    "classification_temperature": 0.3658083159197033,
+    "score_temperature": 1.0,
+    "id_accuracy": 0.6738,
+    "note": "Class temperature is for probability calibration only; raw OOD score uses the original logits. Research benchmark artifact, not a validated deployment model."
+  }
+}

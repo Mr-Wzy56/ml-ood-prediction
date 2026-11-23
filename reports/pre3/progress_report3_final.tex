@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.48in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,array,microtype,xcolor,graphicx}
+\graphicspath{{reports/pre3/figures/}{pre3_review/deliverables/pre3/figures/}}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\newcommand{\sect}[1]{\vspace{2pt}{\normalsize\bfseries #1}\par\vspace{1pt}\hrule\vspace{3pt}}
+\begin{document}
+\fontsize{9.0}{10.0}\selectfont
+\begin{center}
+{\large\bfseries Teaching an Image Classifier to Know What It Does Not Know}\\[3pt]
+Progress Report 3 \quad | \quad Zhiyang Wang, Yinfan Chen, Ziyang Xu \quad | \quad November 23, 2026
+\end{center}
+\vspace{-8pt}
+\sect{1. Models}
+We train separate CIFAR ResNet-18 classifiers for CIFAR-10/100 (3$\times$3 stem, no max-pool, 512-dimensional features). Standard models use cross-entropy (CE), trained from scratch for 20 epochs. Milestone 2 added five-epoch Energy fine-tuning (FT), with lr=0.01 and weights 0.02/0.005 for C10/C100.
+
+\textbf{New this stage:} five variants per task add five epochs to the corresponding Standard checkpoint (SGD, lr=0.001, seed=42): CE-only, Energy with sequential/frozen batch normalization (BN), and Outlier Exposure (OE), weights 0.1/0.5. CE and OE freeze BN running statistics; affine parameters still train. Sequential BN updates statistics on ID and auxiliary batches. ID update budgets match; auxiliary methods require extra computation.
+
+Energy FT (Liu et al., 2020) uses $\mathcal L=\mathrm{CE}+0.005\{\langle[\max(0,E_{\rm in}+5)]^2\rangle+\langle[\max(0,-1-E_{\rm aux})]^2\rangle\}$, where $E=-\log\sum_k e^{z_k}$. OE (Hendrycks et al., 2019) instead adds $\lambda\langle-K^{-1}\sum_k\log\operatorname{softmax}(z)_k\rangle_{\rm aux}$, encouraging uniform auxiliary predictions. Every checkpoint is scored using maximum softmax probability (MSP) and $-E$, both higher for ID-like inputs.
+
+\sect{2. Current pipeline}
+\textbf{Data:} the original 45k ID training split remains fixed. Its former 5k validation split becomes 3k development and 2k calibration. Corrected Tiny ImageNet filtering leaves 88,500/80,500 C10/C100 auxiliary images. Class-disjoint auxiliary splits contain 71,000/64,500 training images and 17,500/16,000 validation images.
+
+\textbf{Selection and evaluation:} all new candidates use epoch-5 checkpoints. Development-ID versus auxiliary-validation AUROC selects one model and score per task (FPR95 tie-breaker). Choices and checkpoint hashes are locked before this stage's test re-evaluation. Calibration-ID data fit temperature by NLL (Guo et al., 2017) and set a separate raw-score threshold targeting 95\% ID coverage. Temperature scaling leaves predictions and reported raw OOD scores unchanged. Benchmarks comprise official ID tests, SVHN (26,032), and DTD partition-1 test (1,880). These benchmarks and the original ID holdout were inspected in Milestone 2; this is a re-evaluation, not a new independent test.
+
+\sect{3. Progress since Milestone 2 and measured results}
+All ten training runs and unified evaluation finished on RTX 3080 Ti / PyTorch 2.5.1. Archived checks record seven passing unit tests. Both tasks selected OE($\lambda$=0.5)+MSP on development data, not their test results.
+
+\begin{center}
+\setlength{\tabcolsep}{4.5pt}
+\fontsize{8.1}{9.5}\selectfont
+\begin{tabular}{@{}lrrr|rrr@{}}
+\toprule
+&\multicolumn{3}{c|}{CIFAR-10}&\multicolumn{3}{c}{CIFAR-100}\\
+Model + score & Acc\% & SVHN AUC/FPR & DTD AUC/FPR & Acc\% & SVHN AUC/FPR & DTD AUC/FPR\\
+\midrule
+Standard + MSP &91.23&.876/.772&.867/.686&72.08&.609/.887&.711/.867\\
+Standard + Energy &91.23&.892/.765&.883/.606&72.08&.707/.907&.745/.861\\
+Pre2 Energy FT + MSP &89.46&.765/.913&.796/.773&69.24&.787/.834&.748/.849\\
+CE +5 epochs + Energy &91.25&.897/.743&.892/.583&71.74&.741/.890&.771/.841\\
+Energy, frozen BN + MSP &91.03&.882/.767&.921/.454&70.46&.732/.830&.738/.782\\
+OE($\lambda$=0.5) + MSP$^*$ &89.59&.981/.092&.926/.297&67.38&.785/.742&.686/.796\\
+OE($\lambda$=0.5) + Energy &89.59&.980/.092&.916/.321&67.38&.807/.732&.656/.802\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-6pt}
+{\footnotesize Raw logits; AUC=ID-positive AUROC$\uparrow$, FPR=FPR95$\downarrow$ on the test ROC, distinct from OOD acceptance at the calibration threshold. $^*$Development-selected. Full 14 pairs/task: \texttt{all\_results.csv}.}
+
+\begin{center}
+\vspace{-3pt}
+\includegraphics[width=.68\linewidth]{score_distributions.png}\\[-1pt]
+{\footnotesize Fig. 1. Original score histograms: blue ID, orange SVHN, green DTD; columns 1--2 Standard, 3--4 OE.}
+\vspace{-5pt}
+\end{center}
+
+\textbf{Findings (single-seed, exploratory):} OE+MSP improves AUROC/FPR95 over Standard and CE-only controls on both C10 OOD sets, costing 1.64 accuracy points. Frozen-BN Energy scoring has higher DTD AUROC (.935 vs .926). C100 gains on SVHN but loses DTD AUROC and 4.70 accuracy points. C10 OE raises ECE from .028 to .351 (temperature-scaled .060) and MSP AURC from .012 to .024. AURC reflects classification error and confidence ordering. Frozen BN improves all 16 AUROC/FPR95 comparisons against sequential Energy FT, supporting but not isolating a BN-related explanation.
+
+\sect{4. Problems and responses}
+\textbf{Filtering failure:} archived code treated WNIDs plus inline comments as class names, removing zero classes. Comment stripping and unknown-class checks now enforce the retained counts; Milestone 2's filtering claim is corrected. \textbf{Selection:} we added auxiliary class holdout and distinct development/calibration roles. An initial ID-risk rule was replaced by the OOD-first rule before this stage's test re-evaluation; both protocols are retained. \textbf{BN/calibration:} ID-only BN re-estimation reduced old C10 FT development accuracy from 90.5\% to 81.1\%, so it was rejected. Temperature scaling reduced that model's ECE from .093 to .010, without establishing an OOD benefit.
+
+\sect{5. Remaining work}
+Train stronger baselines with matched method budgets and at least three seeds; freeze the method before testing a new OOD benchmark. Isolate filtering, BN and loss effects with controlled ablations. For C100, test further OE weights/schedules under an ID-accuracy constraint; OE already uses frozen BN.
+
+\vspace{2pt}
+\textbf{Repository:} \url{https://github.com/Mr-Wzy56/ml-ood-prediction}\\
+{\footnotesize Third-stage source, result tables and archived protocols/logs are available in the repository. Weights and raw logits remain in the experiment archive.}
+\end{document}

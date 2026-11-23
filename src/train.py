@@ -54,4 +54,3 @@ def main():
     (out/'history.json').write_text(json.dumps({'args':vars(a),'history':history,'best_val_acc':best,'total_seconds':round(time.time()-total_start,1)},indent=2))
     print(f'Best validation accuracy: {best:.4f}; checkpoint: {out / "best.pt"}')
 if __name__=='__main__': main()
-

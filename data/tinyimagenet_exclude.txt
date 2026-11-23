@@ -1,0 +1,2 @@
+# Add Tiny ImageNet class IDs (WNIDs) or ImageFolder class names that overlap CIFAR-10/100.
+# One class per line. Curate this list before energy-aware training and document its source.

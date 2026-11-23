@@ -37,4 +37,3 @@ n03796401  # moving van
 n03662601  # lifeboat
 n03447447  # gondola (boat)
 # Not excluded (no matching tiny-200 class): airplane, horse.
-

@@ -23,4 +23,3 @@ def risk_coverage(conf, correct, points=101):
         n=max(1,int(np.ceil(cov*len(order))))
         rows.append((float(n/len(order)), float(1-correct[:n].mean())))
     return rows
-

@@ -1,0 +1,12 @@
+test_actual_filtered_dataset_counts (test_pre3.MetricsAndProtocolTests.test_actual_filtered_dataset_counts) ... ok
+test_exclusion_inline_comments (test_pre3.MetricsAndProtocolTests.test_exclusion_inline_comments) ... ok
+test_frozen_bn_training_keeps_statistics_and_updates_weights (test_pre3.MetricsAndProtocolTests.test_frozen_bn_training_keeps_statistics_and_updates_weights) ... ok
+test_full_curve_and_tie_policy (test_pre3.MetricsAndProtocolTests.test_full_curve_and_tie_policy) ... ok
+test_score_direction_and_common_logit_shift (test_pre3.MetricsAndProtocolTests.test_score_direction_and_common_logit_shift) ... ok
+test_splits_are_disjoint_and_match_pre2 (test_pre3.MetricsAndProtocolTests.test_splits_are_disjoint_and_match_pre2) ... ok
+test_temperature_fit_preserves_predictions (test_pre3.MetricsAndProtocolTests.test_temperature_fit_preserves_predictions) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.135s
+
+OK

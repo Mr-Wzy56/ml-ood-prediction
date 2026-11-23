@@ -8,4 +8,3 @@ def id_confidence(logits, method="msp", temperature=1.0):
     if method == "energy":
         return temperature * torch.logsumexp(logits / temperature, dim=1)
     raise ValueError(f"Unknown score method: {method}")
-

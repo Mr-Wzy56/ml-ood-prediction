@@ -1,0 +1,11 @@
+{
+  "purpose": "Numerical reproducibility audit, no model selection or retraining",
+  "legacy_batch_size": 128,
+  "legacy_cudnn_deterministic": false,
+  "legacy_setting_accuracy": 0.7205,
+  "pre3_batch256_accuracy": 0.7208,
+  "legacy_archive_accuracy": 0.7205,
+  "max_msp_diff_to_archive": 2.883631491368277e-07,
+  "predictions_changed_with_eval_settings": 3,
+  "checkpoint_sha256": "7f063216c7d979366dcf1e85298aaad2bbc7b36bb4d2e72d03ae55dffefe2ee5"
+}

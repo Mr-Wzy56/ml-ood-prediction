@@ -223,4 +223,3 @@ if __name__ == "__main__":
     fig_risk_coverage()
     fig_training_curves()
     fig_finetune_tradeoff()
-

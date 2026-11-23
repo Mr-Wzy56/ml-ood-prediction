@@ -1,0 +1,5 @@
+task,model,dev_accuracy_before,dev_accuracy_after,parameters_unchanged
+cifar10,baseline,0.9173333333333333,0.9033333333333333,True
+cifar10,pre2_ft,0.905,0.811,True
+cifar100,baseline,0.714,0.6846666666666666,True
+cifar100,pre2_ft,0.6933333333333334,0.583,True

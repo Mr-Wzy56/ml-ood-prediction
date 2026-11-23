@@ -1,0 +1,13 @@
+{
+  "reason": "User clarified before final testing: prioritize OOD detection; classification and selective prediction are secondary.",
+  "checkpoint_rule": "Use final epoch 5 for every new variant; epoch selection no longer depends on ID accuracy. Train candidates are unchanged.",
+  "candidate_scores": [
+    "msp",
+    "energy"
+  ],
+  "primary": "Maximize ID-development vs auxiliary-heldout-class AUROC (ID-positive).",
+  "secondary": "On an exact AUROC tie, minimize auxiliary FPR95, then fixed lexical model and score order.",
+  "accuracy": "Report as secondary; flag a development drop greater than 2 percentage points vs original Standard. This flag does not silently remove OOD results.",
+  "reporting": "Report both scores for every candidate; choose a single model and score per ID task before viewing test results. Test SVHN/DTD cannot select scores separately.",
+  "calibration": "Same ID-only temperature fitting; calibrated ECE/NLL are auxiliary results."
+}

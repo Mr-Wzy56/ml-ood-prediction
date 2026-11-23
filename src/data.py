@@ -27,6 +27,13 @@ def id_loaders(name="cifar10", root="data", batch_size=128, val_fraction=0.1, se
     test_loader = DataLoader(test, batch_size=batch_size, shuffle=False, num_workers=workers, pin_memory=True)
     return train_loader, val_loader, test_loader
 
+def read_excluded_classes(path):
+    """Read WNIDs, allowing full-line and inline # comments; fail on missing files."""
+    lines = Path(path).read_text().splitlines()
+    return {line.split("#", 1)[0].strip() for line in lines
+            if line.split("#", 1)[0].strip()}
+
+
 def tinyimagenet_outliers(root, batch_size=128, workers=4, exclude_file=None):
     """Load Tiny ImageNet train images, optionally excluding class names/wnids listed one per line."""
     from pathlib import Path
@@ -34,8 +41,11 @@ def tinyimagenet_outliers(root, batch_size=128, workers=4, exclude_file=None):
     train_root = root / "train" if (root / "train").is_dir() else root
     ds = datasets.ImageFolder(train_root, transform=transforms.Compose([
         transforms.Resize((32, 32)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)]))
-    if exclude_file and Path(exclude_file).exists():
-        excluded = {x.strip() for x in Path(exclude_file).read_text().splitlines() if x.strip() and not x.startswith("#")}
+    if exclude_file:
+        excluded = read_excluded_classes(exclude_file)
+        unknown = excluded - set(ds.classes)
+        if unknown:
+            raise ValueError(f"Excluded classes not found in dataset: {sorted(unknown)}")
         kept = [i for i, (_, label) in enumerate(ds.samples) if ds.classes[label] not in excluded]
         ds = torch.utils.data.Subset(ds, kept)
     return DataLoader(ds, batch_size=batch_size, shuffle=True, num_workers=workers, pin_memory=True, drop_last=True)
@@ -93,4 +103,3 @@ def ood_loaders(root="data", batch_size=128, workers=4):
             transforms.Resize((32, 32)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)])),
     }
     return {k: DataLoader(v, batch_size=batch_size, shuffle=False, num_workers=workers, pin_memory=True) for k,v in sets.items()}
-
