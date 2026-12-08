@@ -10,7 +10,7 @@ D=Path('deliverables/oe_final')
 
 def main():
     figdir=D/'figures';figdir.mkdir(parents=True,exist_ok=True)
-    plt.rcParams.update({'font.family':'sans-serif','font.sans-serif':['Arial','Liberation Sans','DejaVu Sans'],'font.size':11,'axes.labelsize':11,'axes.titlesize':12,'axes.linewidth':.7,'xtick.labelsize':10,'ytick.labelsize':10,'legend.fontsize':10,'pdf.fonttype':42,'ps.fonttype':42,'savefig.facecolor':'white'})
+    plt.rcParams.update({'font.family':'sans-serif','font.sans-serif':['Arial','Liberation Sans','DejaVu Sans'],'font.size':14,'axes.labelsize':15,'axes.titlesize':16,'axes.linewidth':.7,'xtick.labelsize':14,'ytick.labelsize':14,'legend.fontsize':14,'pdf.fonttype':42,'ps.fonttype':42,'savefig.facecolor':'white'})
     colors=['#1f77b4','#ff7f0e','#2ca02c']
     fig,axes=plt.subplots(2,2,figsize=(12,5.6),sharex=True,sharey='row')
     for row,task in enumerate(['cifar10','cifar100']):
@@ -37,8 +37,8 @@ def main():
         acc=expected['models']['cifar10'][name]['accuracy'];ax.set_title(f'{chr(97+i)}  '+('CE baseline' if name=='baseline' else 'Joint OE')+f' | ID accuracy {acc:.2%}',loc='left',fontweight='bold',pad=10)
         ax.set_xlabel('UMAP 1');ax.set_ylabel('UMAP 2');ax.set_xticks([]);ax.set_yticks([]);ax.set_aspect('equal',adjustable='datalim')
         for sp in ax.spines.values():sp.set_visible(False)
-    handles=[Line2D([],[],marker='o',linestyle='',color=palette[i],markersize=5,label=c) for i,c in enumerate(classes)]
-    fig.legend(handles=handles,loc='lower center',ncol=5,fontsize=11,frameon=False,bbox_to_anchor=(.5,.005),columnspacing=2.3,handletextpad=.4)
+    handles=[Line2D([],[],marker='o',linestyle='',color=palette[i],markersize=6,label=c) for i,c in enumerate(classes)]
+    fig.legend(handles=handles,loc='lower center',ncol=5,fontsize=16,frameon=False,bbox_to_anchor=(.5,.005),columnspacing=2.3,handletextpad=.4)
     fig.tight_layout(rect=(0,.14,1,1),w_pad=2.5)
     for ext in ['png','pdf']:fig.savefig(figdir/f'umap_id.{ext}',dpi=220)
     plt.close(fig)
