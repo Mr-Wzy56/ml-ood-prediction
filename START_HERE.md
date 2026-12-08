@@ -54,6 +54,6 @@ pip install -r requirements-check.txt
 python -m src.oe_verify_scores
 ```
 
-此命令无需GPU、数据或权重。训练和图表重建见 `README_OE_FINAL.md`。完整包含四个最终权重、原始logits、UMAP缓存和固定划分，不含原始数据集及全部中间checkpoint。
+此命令无需GPU、数据或权重。从零准备实验数据执行 `python -m src.oe_fetch_data`；数据版本、格式与SHA256均固定。训练和图表重建见 `README_OE_FINAL.md`。完整包含四个最终权重、原始logits、UMAP缓存和固定划分，不含原始数据集及全部中间checkpoint。
 
 完整材料重建：安装Python依赖、TeX Live（含latex-extra）及LibreOffice后运行 `python -m src.oe_finalize`。编辑报告只需Overleaf/pdfLaTeX，不需要训练环境。版本和校验见 `SHA256_MANIFEST.json`、`publication_receipt.json` 及包外SHA256记录。

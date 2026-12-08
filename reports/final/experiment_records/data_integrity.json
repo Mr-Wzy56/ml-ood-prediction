@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "verified_files": [
+    "data/_parquet/tiny_train.parquet",
+    "data/_parquet/svhn_test.parquet",
+    "data/_parquet/dtd_test.parquet",
+    "data/300K_random_images.npy"
+  ],
+  "pinned_hf_revisions": true,
+  "statistics": {
+    "cifar": {
+      "cifar10": {
+        "train_pool": 50000,
+        "test": 10000,
+        "num_classes": 10,
+        "min_per_class_train": 5000,
+        "md5_verified": true
+      },
+      "cifar100": {
+        "train_pool": 50000,
+        "test": 10000,
+        "num_classes": 100,
+        "min_per_class_train": 500,
+        "md5_verified": true
+      }
+    },
+    "ood": {
+      "svhn_test": {
+        "rows": 26032,
+        "image_size": [
+          32,
+          32
+        ],
+        "format": "PNG"
+      },
+      "dtd_test": {
+        "rows": 1880,
+        "num_classes": 47,
+        "per_class": {
+          "banded": 40,
+          "blotchy": 40,
+          "braided": 40,
+          "bubbly": 40,
+          "bumpy": 40,
+          "chequered": 40,
+          "cobwebbed": 40,
+          "cracked": 40,
+          "crosshatched": 40,
+          "crystalline": 40,
+          "dotted": 40,
+          "fibrous": 40,
+          "flecked": 40,
+          "freckled": 40,
+          "frilly": 40,
+          "gauzy": 40,
+          "grid": 40,
+          "grooved": 40,
+          "honeycombed": 40,
+          "interlaced": 40,
+          "knitted": 40,
+          "lacelike": 40,
+          "lined": 40,
+          "marbled": 40,
+          "matted": 40,
+          "meshed": 40,
+          "paisley": 40,
+          "perforated": 40,
+          "pitted": 40,
+          "pleated": 40,
+          "polka-dotted": 40,
+          "porous": 40,
+          "potholed": 40,
+          "scaly": 40,
+          "smeared": 40,
+          "spiralled": 40,
+          "sprinkled": 40,
+          "stained": 40,
+          "stratified": 40,
+          "striped": 40,
+          "studded": 40,
+          "swirly": 40,
+          "veined": 40,
+          "waffled": 40,
+          "woven": 40,
+          "wrinkled": 40,
+          "zigzagged": 40
+        },
+        "image_size_sample": [
+          300,
+          300
+        ],
+        "format": "JPEG"
+      }
+    }
+  }
+}

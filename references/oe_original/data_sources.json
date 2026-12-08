@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "path": "data/_parquet/tiny_train.parquet",
+      "url": "https://huggingface.co/datasets/zh-plus/tiny-imagenet/resolve/5a77092c28e51558c5586e9c5eb71a7e17a5e43f/data/train-00000-of-00001-1359597a978bc4fa.parquet",
+      "sha256": "220fde5ae5e6ad267b513b5cb1442aa97d69bf535da8f4d16910c59a70388cd3",
+      "bytes": 146480414,
+      "repository": "zh-plus/tiny-imagenet",
+      "revision": "5a77092c28e51558c5586e9c5eb71a7e17a5e43f"
+    },
+    {
+      "path": "data/_parquet/svhn_test.parquet",
+      "url": "https://huggingface.co/datasets/ufldl-stanford/svhn/resolve/ba7567cb6974f66f79f947bfbf846608b729ceec/cropped_digits/test/0000.parquet",
+      "sha256": "d192ecc88ace148c87b907b11c7372647d09f3552ecf937021d8336be2efdbde",
+      "bytes": 47003111,
+      "repository": "ufldl-stanford/svhn",
+      "revision": "ba7567cb6974f66f79f947bfbf846608b729ceec"
+    },
+    {
+      "path": "data/_parquet/dtd_test.parquet",
+      "url": "https://huggingface.co/datasets/tanganke/dtd/resolve/fe7a696268c862a0c8c326020f1fb24a5279ee57/default/test/0000.parquet",
+      "sha256": "3e137d5255ddd649a004f19e6b36f170572e2d6504b047f2f4fdb616180fdce3",
+      "bytes": 179155504,
+      "repository": "tanganke/dtd",
+      "revision": "fe7a696268c862a0c8c326020f1fb24a5279ee57"
+    },
+    {
+      "path": "data/300K_random_images.npy",
+      "url": "https://people.eecs.berkeley.edu/~hendrycks/300K_random_images.npy",
+      "sha256": "89dccb7d942ecabb13d0dfdd446a7d8f9626a81319eaa1000da790cee1316678",
+      "bytes": 921600128
+    }
+  ],
+  "tiny_class_mapping": "data/_parquet/tiny_wnids.json",
+  "tiny_class_mapping_sha256": "0ed8b341fa3195a1f53062b80390633e287ed8e7ba270a513bdc75b6c2199b92",
+  "tiny_reconstruction": "PIL RGB JPEG quality95, as src.prepare_data; exact original experiment parquet files verified against HuggingFace LFS oids"
+}

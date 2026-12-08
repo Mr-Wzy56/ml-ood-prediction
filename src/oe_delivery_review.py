@@ -33,6 +33,8 @@ def main():
     for name in ['main','supplement']:
         log=(D/f'latex/build/{name}.log').read_text();assert 'Overfull' not in log and 'undefined references' not in log
     review=dict(status='PASS',report_pages=2,latex_compiled=True,latex_editable_tables=4,main_slides=6,backup_slides=4,total_slide_pages=10,target_seconds=300,spoken_words=spec['script_words'],native_editable_ppt_tables=native_tables,rendered_text_complete=True,slide_shapes_within_bounds=True,all_four_pairs_improve=True,bootstrap_draws=1000,bootstrap_scope='test-image sampling only, conditional on one trained seed',more_training_required_for_stated_course_scope=False,remaining_team_actions=['rehearse actual delivery in 4–6 minutes','submit before actual course deadline'],reproducibility='final score checks, focused tests, selection locks and archive manifest supplied')
+    test_log=(R/'logs/final_focused_tests.log').read_text();match=re.search(r'Ran (\d+) tests',test_log);assert match and '\nOK' in test_log and 'FAILED' not in test_log;skipped=re.search(r'OK \(skipped=(\d+)\)',test_log);skip_count=int(skipped.group(1)) if skipped else 0;review['focused_tests_passed']=int(match.group(1))-skip_count;review['focused_tests_skipped']=skip_count;review['training_seed']=42
+    integrity=json.load(open(R/'data_integrity.json'));assert integrity['status']=='PASS';review['source_data_sha256_verified_files']=len(integrity['verified_files'])
     (D/'final_review.json').write_text(json.dumps(review,indent=2));(R/'final_review.json').write_text(json.dumps(review,indent=2))
     guide='''# 最终交付：先读这个文件
 
@@ -90,7 +92,7 @@ pip install -r requirements-check.txt
 python -m src.oe_verify_scores
 ```
 
-此命令无需GPU、数据或权重。训练和图表重建见 `README_OE_FINAL.md`。完整包含四个最终权重、原始logits、UMAP缓存和固定划分，不含原始数据集及全部中间checkpoint。
+此命令无需GPU、数据或权重。从零准备实验数据执行 `python -m src.oe_fetch_data`；数据版本、格式与SHA256均固定。训练和图表重建见 `README_OE_FINAL.md`。完整包含四个最终权重、原始logits、UMAP缓存和固定划分，不含原始数据集及全部中间checkpoint。
 
 完整材料重建：安装Python依赖、TeX Live（含latex-extra）及LibreOffice后运行 `python -m src.oe_finalize`。编辑报告只需Overleaf/pdfLaTeX，不需要训练环境。版本和校验见 `SHA256_MANIFEST.json`、`publication_receipt.json` 及包外SHA256记录。
 '''

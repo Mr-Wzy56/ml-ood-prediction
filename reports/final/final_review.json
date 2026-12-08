@@ -19,5 +19,9 @@
     "rehearse actual delivery in 4\u20136 minutes",
     "submit before actual course deadline"
   ],
-  "reproducibility": "final score checks, focused tests, selection locks and archive manifest supplied"
+  "reproducibility": "final score checks, focused tests, selection locks and archive manifest supplied",
+  "focused_tests_passed": 8,
+  "focused_tests_skipped": 0,
+  "training_seed": 42,
+  "source_data_sha256_verified_files": 4
 }

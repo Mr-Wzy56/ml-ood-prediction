@@ -6,8 +6,10 @@
 
 ## 数据与依赖
 
-项目根目录执行 `pip install -r requirements-final.txt`。已有 CIFAR、Tiny ImageNet、SVHN/DTD parquet 的准备方法见 README_STARTER.md。使用作者提供的 300K 图片文件：
+项目根目录执行 `pip install -r requirements-final.txt`。最终实验使用特定parquet格式及Tiny重建方式；不要用旧starter下载器替代。先执行 `python -m src.oe_fetch_data`，它下载CIFAR、固定版本的Tiny/SVHN/DTD parquet及300K图片，并校验SHA256、重建Tiny目录。已有数据可运行 `python -m src.oe_fetch_data --verify-only`。若环境无法连接主站，可显式指定 `--endpoint https://hf-mirror.com`；仍须通过相同字节校验。作者300K来源：
 `https://people.eecs.berkeley.edu/~hendrycks/300K_random_images.npy` → `data/300K_random_images.npy`。
+
+parquet来源的不可变commit、大小及SHA256保存在 `references/oe_original/data_sources.json`，类序映射 `data/_parquet/tiny_wnids.json` 随代码提供。下载器会拒绝不匹配文件，不会静默替换实验数据。
 
 `python -m src.oe_revision_prepare` 检查数据、移除与全部 CIFAR train/test 及辅助验证像素完全重复的图片。本次保留299,963张，剔除37张；不保证语义完全不重叠。固定ID划分随代码提供，300K文件及原始数据不包含在压缩包中。
 

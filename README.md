@@ -30,7 +30,7 @@ pip install -r requirements-check.txt
 python -m src.oe_verify_scores
 ```
 
-For training, install `requirements-final.txt`, prepare CIFAR/SVHN/DTD/Tiny ImageNet and the author-provided 300K image pool. Run `src.oe_revision_prepare`, then `src.oe_scratch` as documented. Final weights are 0.5 for C10 and 0.02 for C100; all start with OE in the first batch and run through the convergence check. Selection uses ID development accuracy and held-out auxiliary MSP AUROC, with no per-OOD-test model choice. Dataset pixels, large checkpoints and the original paper PDF are omitted from GitHub. The single complete local archive `deliverables/final_oe_complete.zip` includes selected weights and raw logits.
+For training, install `requirements-final.txt`, run `python -m src.oe_fetch_data` to download the exact parquet formats and auxiliary pool (immutable revisions and SHA256 checks). Then run `src.oe_revision_prepare`, then `src.oe_scratch` as documented. Final weights are 0.5 for C10 and 0.02 for C100; all start with OE in the first batch and run through the convergence check. Selection uses ID development accuracy and held-out auxiliary MSP AUROC, with no per-OOD-test model choice. Dataset pixels, large checkpoints and the original paper PDF are omitted from GitHub. The single complete local archive `deliverables/final_oe_complete.zip` includes selected weights and raw logits.
 
 ## Earlier stages and references
 
