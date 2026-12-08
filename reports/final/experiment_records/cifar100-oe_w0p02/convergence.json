@@ -1,0 +1,9 @@
+{
+  "converged": true,
+  "train_loss_window_difference": 0.0001063914038240913,
+  "dev_accuracy_window_difference": 0.0003666818141937478,
+  "dev_nll_improvement": -0.0006382465362548828,
+  "recent_best_accuracy_gain": -0.00033336877822875977,
+  "windows": 10,
+  "criteria": "After 20+ epochs at minimum LR: absolute train CE window difference <= .002; dev accuracy mean difference <= .002; NLL gain <= .01; best accuracy gain <= .002. This is an operational plateau, not proof of a global optimum."
+}

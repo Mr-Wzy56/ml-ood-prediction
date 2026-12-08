@@ -1,0 +1,32 @@
+{
+  "stage": "Converged CE and from-scratch joint OE; official two-stage reference after CE convergence",
+  "primary_score": "MSP for baseline and every OE model; Energy paired supplementary only",
+  "id_tasks": [
+    "cifar10",
+    "cifar100"
+  ],
+  "id_split": "45000 train, 3000 development, 2000 calibration",
+  "test_sets": [
+    "SVHN",
+    "DTD"
+  ],
+  "initialization": "same parameter-state SHA256 and ID augmentation RNG for matched scratch CE/OE",
+  "training": {
+    "batch_id": 128,
+    "batch_aux": 256,
+    "oe_weight": 0.5,
+    "sgd_lr": 0.1,
+    "anneal_epochs": 100,
+    "min_lr": 1e-05,
+    "min_tail_epochs": 20,
+    "max_tail_epochs": 60,
+    "momentum": 0.9,
+    "nesterov": true,
+    "weight_decay": 0.0005
+  },
+  "selection": "After convergence, ID dev accuracy within 1pp of converged CE, then maximize heldout auxiliary MSP AUROC with FPR95 tie-break; one checkpoint per ID task for both tests",
+  "scope": "Joint from scratch is a tested variant; the official implementation first pretrains ID then fine-tunes OE. No claim of exact original-paper numerical reproduction.",
+  "historical_test_caveat": "SVHN/DTD already observed in previous stages; exploratory comparison, no fresh blind-test claim",
+  "aux_data_audit_sha256": "151d240828dbe016e9b825d923de55a055856ac9e1e64a6e65a8a6d47e7cd356",
+  "official_code_sha256": "93e02895bf0cf8a6f4167b569d79457ad27c31cd69d7a3db3775b4589a4a2ecc"
+}

@@ -1,0 +1,10 @@
+{
+  "epoch": 88,
+  "dev_accuracy": 0.951,
+  "aux_msp": {
+    "auroc_id_positive": 0.9664500380952381,
+    "aupr_id_positive": 0.8792334439405926,
+    "fpr95_ood": 0.15182857142857142
+  },
+  "checkpoint_sha256": "8b564df5743c5c4794ea58ea962ae0b223b140030a20809675cc853db6dba396"
+}

@@ -1,0 +1,43 @@
+{
+  "config": {
+    "task": "cifar10",
+    "mode": "oe",
+    "weight": 0.5,
+    "seed": 42,
+    "initialization": "random; same parameter initialization as matched CE",
+    "initial_state_sha256": "3b550bb48e9f98f68d0a8c07c04b56e21790c5ee19c47d7360b7b4117e1dd0d2",
+    "anneal_epochs": 100,
+    "min_tail": 20,
+    "max_tail": 60,
+    "lr": 0.1,
+    "min_lr": 1e-05,
+    "batch_id": 128,
+    "batch_aux": 256,
+    "momentum": 0.9,
+    "nesterov": true,
+    "weight_decay": 0.0005,
+    "precision": "float16 autocast + GradScaler; float32 parameters and validation",
+    "layout": "channels_last",
+    "augmentation": "per-image uniform random 32px crop after 4px zero padding, then independent horizontal flip p=.5; GPU implementation",
+    "id_rng": "Dedicated ID generator seed 42+1009*epoch; same ID shuffle, crops and flips for CE and OE",
+    "aux_source": "author cleaned 300K, exact duplicates removed",
+    "aux_audit_sha256": "151d240828dbe016e9b825d923de55a055856ac9e1e64a6e65a8a6d47e7cd356",
+    "split_sha256": "2aed1758de6f560ab8b6437e4f0a987a1f535787a841016de086a7ec59cd2b9c",
+    "primary_score": "MSP for every model",
+    "selection": "CE by ID development accuracy/NLL; OE checkpoints recorded every 5 epochs for later accuracy-constrained auxiliary validation selection. Convergence uses ID metrics only."
+  },
+  "epochs": 120,
+  "best_epoch": 88,
+  "best_dev_accuracy": 0.9513333439826965,
+  "convergence": {
+    "converged": true,
+    "train_loss_window_difference": 0.00010131923481821944,
+    "dev_accuracy_window_difference": 0.00023332834243783296,
+    "dev_nll_improvement": -0.0003156930208206288,
+    "recent_best_accuracy_gain": -0.0013333559036254883,
+    "windows": 10,
+    "criteria": "After 20+ epochs at minimum LR: absolute train CE window difference <= .002; dev accuracy mean difference <= .002; NLL gain <= .01; best accuracy gain <= .002. This is an operational plateau, not proof of a global optimum."
+  },
+  "total_seconds": 3574.152041196823,
+  "best_id_sha256": "8b564df5743c5c4794ea58ea962ae0b223b140030a20809675cc853db6dba396"
+}

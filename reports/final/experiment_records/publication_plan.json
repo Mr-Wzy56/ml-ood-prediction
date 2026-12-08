@@ -1,0 +1,15 @@
+{
+  "repository": "Mr-Wzy56/ml-ood-prediction",
+  "planned_branch": "final-oe-20261208",
+  "publish_only_after": "Finished models, verified metrics, 2-page report and timed slides reviewed",
+  "preserve": [
+    "main branch",
+    "reports/pre3/progress_report3_final.pdf",
+    "historical third-stage result files"
+  ],
+  "source_report_folder": "deliverables/oe_final",
+  "repository_report_folder": "reports/final",
+  "include": "Source, configs, histories, score-only CPU verification evidence, report and figures",
+  "exclude": "Raw datasets, original lecture material, large intermediate checkpoints, unrelated KNN/Fashion experiments",
+  "remote_written": false
+}

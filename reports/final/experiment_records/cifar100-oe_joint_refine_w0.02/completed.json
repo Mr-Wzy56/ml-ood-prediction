@@ -1,0 +1,34 @@
+{
+  "config": {
+    "task": "cifar100",
+    "method": "Joint-from-scratch OE followed by lower-weight OE refinement",
+    "source": "runs/oe_scratch/cifar100-oe_w0p5/best_id.pt",
+    "source_sha256": "25e2b5b10f7937b3b09fa95c55c9a77670eda9937577e70cedd6b6757055fdef",
+    "parent_converged": true,
+    "epochs": 10,
+    "weight": 0.02,
+    "lr": 0.001,
+    "batch_id": 128,
+    "batch_aux": 256,
+    "bn": "joint",
+    "nesterov": true,
+    "augmentation": "same GPU crop+flip as scratch runs",
+    "score": "msp",
+    "aux_source": "author cleaned 300K, exact duplicates removed",
+    "source_mode": "joint",
+    "accuracy_gate": 0.7596666717529297
+  },
+  "selected": {
+    "epoch": 7,
+    "dev_accuracy": 0.7476666569709778,
+    "aux_msp": {
+      "auroc_id_positive": 0.8649158541666667,
+      "aupr_id_positive": 0.6904991295807617,
+      "fpr95_ood": 0.662875
+    },
+    "eligible": false,
+    "loss": 0.10110354423522949,
+    "seconds": 39.83123254776001
+  },
+  "checkpoint_sha256": "f7f1f507ce73b705dbeee6dce22c9c62f502ef9a52a0022c098ae4c70080d14c"
+}

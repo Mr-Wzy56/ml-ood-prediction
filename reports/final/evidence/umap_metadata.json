@@ -1,0 +1,94 @@
+{
+  "task": "cifar10",
+  "split": "official ID test",
+  "n_images": 10000,
+  "samples_per_class": 1000,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "feature_layer": "512-dimensional input to ResNet-18 fc, after global average pooling",
+  "feature_preprocessing": "none; cosine distance in UMAP",
+  "umap_parameters": {
+    "n_components": 2,
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "metric": "cosine",
+    "random_state": 42,
+    "transform_seed": 42,
+    "n_jobs": 1,
+    "n_epochs": 500,
+    "init": "spectral"
+  },
+  "umap_version": "0.5.12",
+  "numba_version": "0.68.1",
+  "versions": {
+    "numpy": "2.1.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pynndescent": "0.7.0",
+    "numba": "0.68.1",
+    "umap-learn": "0.5.12",
+    "torch": "2.5.1+cu124",
+    "matplotlib": "3.9.2"
+  },
+  "labels_used_by_umap": false,
+  "all_predictions_included": true,
+  "layout": "independent unsupervised fits; axes/cluster positions are not aligned across panels",
+  "purpose": "post-hoc qualitative ID class visualization; not model selection or an OOD performance metric",
+  "models": {
+    "baseline": {
+      "checkpoint": "runs/oe_scratch/cifar10-ce/best_id.pt",
+      "checkpoint_sha256": "88a6c1e4f019d9c3d31f9d5d358e0c3102dc6ecb57dde13920f94bfd776472ee",
+      "umap_parameters": {
+        "n_components": 2,
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "metric": "cosine",
+        "random_state": 42,
+        "transform_seed": 42,
+        "n_jobs": 1,
+        "n_epochs": 500,
+        "init": "spectral"
+      },
+      "umap_version": "0.5.12",
+      "accuracy": 0.9457,
+      "seconds": 51.206552267074585
+    },
+    "oe": {
+      "checkpoint": "runs/oe_scratch/cifar10-oe_w0p5/selected.pt",
+      "checkpoint_sha256": "4434409f6d45e578dfa27460e4119dbf55dc37872233fd0ec5e6f7cf12757a4a",
+      "umap_parameters": {
+        "n_components": 2,
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "metric": "cosine",
+        "random_state": 42,
+        "transform_seed": 42,
+        "n_jobs": 1,
+        "n_epochs": 500,
+        "init": "spectral"
+      },
+      "umap_version": "0.5.12",
+      "accuracy": 0.9422,
+      "seconds": 19.7300865650177
+    }
+  },
+  "checks": {
+    "all_10000_samples_present": true,
+    "all_10_classes_present": true,
+    "same_ids_and_labels_in_both_panels": true,
+    "predictions_match_saved_evaluation": true,
+    "labels_not_passed_to_umap": true,
+    "finite_512d_features_and_2d_coordinates": true,
+    "checkpoint_hashes_unchanged": true
+  }
+}

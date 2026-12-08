@@ -1,0 +1,28 @@
+{
+  "cifar10": {
+    "id_accuracy_change_pp": -0.34999999999999476,
+    "ood": {
+      "svhn": {
+        "auroc_change": 0.06137236862323292,
+        "paper_fpr95_change": -0.187
+      },
+      "dtd": {
+        "auroc_change": 0.08520212765957458,
+        "paper_fpr95_change": -0.28150000000000003
+      }
+    }
+  },
+  "cifar100": {
+    "id_accuracy_change_pp": -1.0299999999999976,
+    "ood": {
+      "svhn": {
+        "auroc_change": 0.11744978872157352,
+        "paper_fpr95_change": -0.2518
+      },
+      "dtd": {
+        "auroc_change": 0.10200920212765963,
+        "paper_fpr95_change": -0.1483
+      }
+    }
+  }
+}

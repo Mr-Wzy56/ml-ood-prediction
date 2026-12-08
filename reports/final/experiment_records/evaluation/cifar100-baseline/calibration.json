@@ -1,0 +1,11 @@
+{
+  "temperature": 1.0861744983544548,
+  "cal_nll_before": 0.8576684121469611,
+  "cal_nll_after": 0.8524686160981884,
+  "bounds": [
+    0.05,
+    10.0
+  ],
+  "boundary_hit": false,
+  "fit_data": "2000 original ID validation samples; no test labels used"
+}

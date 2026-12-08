@@ -1,0 +1,928 @@
+{
+  "selected": {
+    "cifar10": {
+      "checkpoint": "runs/oe_scratch/cifar10-oe_w0p5/selected.pt",
+      "sha256": "4434409f6d45e578dfa27460e4119dbf55dc37872233fd0ec5e6f7cf12757a4a",
+      "score": "msp",
+      "epoch": 80,
+      "aux_validation_auroc": 0.9704044571428571,
+      "baseline": "runs/oe_scratch/cifar10-ce/best_id.pt",
+      "baseline_sha256": "88a6c1e4f019d9c3d31f9d5d358e0c3102dc6ecb57dde13920f94bfd776472ee"
+    },
+    "cifar100": {
+      "checkpoint": "runs/oe_scratch/cifar100-oe_w0p02/selected.pt",
+      "sha256": "fe32c8ad349a8c256b6798488456f54f62924d29a8aff2cac2e34ea18eb6c36d",
+      "score": "msp",
+      "epoch": 120,
+      "aux_validation_auroc": 0.8591924166666667,
+      "baseline": "runs/oe_scratch/cifar100-ce/best_id.pt",
+      "baseline_sha256": "cb5f1dda2e9a79e847056283fe62c0f39a7f55538a388dd5711b02924f488c26"
+    }
+  },
+  "details": {
+    "runs/oe_scratch/cifar10-oe_w0p5:5": {
+      "accuracy": 0.6753333210945129,
+      "aux": {
+        "auroc_id_positive": 0.7622543809523809,
+        "aupr_id_positive": 0.45031464099978336,
+        "fpr95_ood": 0.7684571428571428
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:10": {
+      "accuracy": 0.762333333492279,
+      "aux": {
+        "auroc_id_positive": 0.8436242666666667,
+        "aupr_id_positive": 0.5657789042159742,
+        "fpr95_ood": 0.6364571428571428
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:15": {
+      "accuracy": 0.8556666374206543,
+      "aux": {
+        "auroc_id_positive": 0.9026622666666667,
+        "aupr_id_positive": 0.719190652386106,
+        "fpr95_ood": 0.44685714285714284
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:20": {
+      "accuracy": 0.8196666836738586,
+      "aux": {
+        "auroc_id_positive": 0.8661175809523809,
+        "aupr_id_positive": 0.6418117024587703,
+        "fpr95_ood": 0.5579428571428572
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:25": {
+      "accuracy": 0.8573333621025085,
+      "aux": {
+        "auroc_id_positive": 0.9149802476190476,
+        "aupr_id_positive": 0.7458441603078539,
+        "fpr95_ood": 0.4274857142857143
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:30": {
+      "accuracy": 0.8756666779518127,
+      "aux": {
+        "auroc_id_positive": 0.9290160952380954,
+        "aupr_id_positive": 0.7772350871026739,
+        "fpr95_ood": 0.36245714285714287
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:35": {
+      "accuracy": 0.878000020980835,
+      "aux": {
+        "auroc_id_positive": 0.9190579047619049,
+        "aupr_id_positive": 0.7571779630312208,
+        "fpr95_ood": 0.4128
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:40": {
+      "accuracy": 0.8759999871253967,
+      "aux": {
+        "auroc_id_positive": 0.9251721714285714,
+        "aupr_id_positive": 0.7628206903475122,
+        "fpr95_ood": 0.3648571428571429
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:45": {
+      "accuracy": 0.9010000228881836,
+      "aux": {
+        "auroc_id_positive": 0.9360319238095238,
+        "aupr_id_positive": 0.7964634270110513,
+        "fpr95_ood": 0.32274285714285716
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:50": {
+      "accuracy": 0.9150000214576721,
+      "aux": {
+        "auroc_id_positive": 0.9406318095238095,
+        "aupr_id_positive": 0.8028030937736501,
+        "fpr95_ood": 0.3036
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:55": {
+      "accuracy": 0.9003333449363708,
+      "aux": {
+        "auroc_id_positive": 0.9495620761904764,
+        "aupr_id_positive": 0.8352218689523382,
+        "fpr95_ood": 0.26925714285714286
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:60": {
+      "accuracy": 0.9233333468437195,
+      "aux": {
+        "auroc_id_positive": 0.9495177142857144,
+        "aupr_id_positive": 0.8088644867366549,
+        "fpr95_ood": 0.25114285714285717
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:65": {
+      "accuracy": 0.9036666750907898,
+      "aux": {
+        "auroc_id_positive": 0.9548469714285714,
+        "aupr_id_positive": 0.8453179298758864,
+        "fpr95_ood": 0.24257142857142858
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:70": {
+      "accuracy": 0.9213333129882812,
+      "aux": {
+        "auroc_id_positive": 0.9562902476190476,
+        "aupr_id_positive": 0.8368224998267968,
+        "fpr95_ood": 0.20257142857142857
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:75": {
+      "accuracy": 0.934333324432373,
+      "aux": {
+        "auroc_id_positive": 0.9515578666666665,
+        "aupr_id_positive": 0.7958995369076318,
+        "fpr95_ood": 0.22142857142857142
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:80": {
+      "accuracy": 0.9470000267028809,
+      "aux": {
+        "auroc_id_positive": 0.9704044571428571,
+        "aupr_id_positive": 0.876018983176139,
+        "fpr95_ood": 0.13845714285714286
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:85": {
+      "accuracy": 0.9456666707992554,
+      "aux": {
+        "auroc_id_positive": 0.9696191428571429,
+        "aupr_id_positive": 0.8931717930327576,
+        "fpr95_ood": 0.1478857142857143
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:90": {
+      "accuracy": 0.9433333277702332,
+      "aux": {
+        "auroc_id_positive": 0.9659588761904763,
+        "aupr_id_positive": 0.8800715668419519,
+        "fpr95_ood": 0.14691428571428572
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:95": {
+      "accuracy": 0.9480000138282776,
+      "aux": {
+        "auroc_id_positive": 0.9672253904761905,
+        "aupr_id_positive": 0.8825644498668813,
+        "fpr95_ood": 0.13382857142857144
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:100": {
+      "accuracy": 0.9493333101272583,
+      "aux": {
+        "auroc_id_positive": 0.9669817523809525,
+        "aupr_id_positive": 0.8865367672490438,
+        "fpr95_ood": 0.1352
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:105": {
+      "accuracy": 0.9483333230018616,
+      "aux": {
+        "auroc_id_positive": 0.9669166285714283,
+        "aupr_id_positive": 0.887453905758325,
+        "fpr95_ood": 0.13594285714285714
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:110": {
+      "accuracy": 0.9490000009536743,
+      "aux": {
+        "auroc_id_positive": 0.9665896761904762,
+        "aupr_id_positive": 0.8848897633147593,
+        "fpr95_ood": 0.1389142857142857
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:115": {
+      "accuracy": 0.9496666789054871,
+      "aux": {
+        "auroc_id_positive": 0.9662521142857143,
+        "aupr_id_positive": 0.8837186423836239,
+        "fpr95_ood": 0.13462857142857143
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:120": {
+      "accuracy": 0.9493333101272583,
+      "aux": {
+        "auroc_id_positive": 0.9663865904761906,
+        "aupr_id_positive": 0.8834188401061268,
+        "fpr95_ood": 0.1368
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar10-oe_w0p5:best_id": {
+      "accuracy": 0.951,
+      "aux": {
+        "auroc_id_positive": 0.9664500380952381,
+        "aupr_id_positive": 0.8792334439405926,
+        "fpr95_ood": 0.15182857142857142
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:5": {
+      "accuracy": 0.4399999976158142,
+      "aux": {
+        "auroc_id_positive": 0.7336016041666668,
+        "aupr_id_positive": 0.38579742126894667,
+        "fpr95_ood": 0.7868125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:10": {
+      "accuracy": 0.5426666736602783,
+      "aux": {
+        "auroc_id_positive": 0.753785375,
+        "aupr_id_positive": 0.45912920807577035,
+        "fpr95_ood": 0.7888125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:15": {
+      "accuracy": 0.5663333535194397,
+      "aux": {
+        "auroc_id_positive": 0.7743163750000001,
+        "aupr_id_positive": 0.4978506667426942,
+        "fpr95_ood": 0.7801875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:20": {
+      "accuracy": 0.5786666870117188,
+      "aux": {
+        "auroc_id_positive": 0.7671541458333333,
+        "aupr_id_positive": 0.45745382339577617,
+        "fpr95_ood": 0.77275
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:25": {
+      "accuracy": 0.5960000157356262,
+      "aux": {
+        "auroc_id_positive": 0.7505165416666667,
+        "aupr_id_positive": 0.4365996463538805,
+        "fpr95_ood": 0.8078125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:30": {
+      "accuracy": 0.5943333506584167,
+      "aux": {
+        "auroc_id_positive": 0.7683018333333332,
+        "aupr_id_positive": 0.4780842270447162,
+        "fpr95_ood": 0.772
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:35": {
+      "accuracy": 0.6363333463668823,
+      "aux": {
+        "auroc_id_positive": 0.8105980833333333,
+        "aupr_id_positive": 0.5585104698673722,
+        "fpr95_ood": 0.7134375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:40": {
+      "accuracy": 0.637666642665863,
+      "aux": {
+        "auroc_id_positive": 0.8147546666666667,
+        "aupr_id_positive": 0.5679155578315427,
+        "fpr95_ood": 0.6903125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:45": {
+      "accuracy": 0.6286666393280029,
+      "aux": {
+        "auroc_id_positive": 0.7819573333333334,
+        "aupr_id_positive": 0.48745195205208913,
+        "fpr95_ood": 0.7499375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:50": {
+      "accuracy": 0.6439999938011169,
+      "aux": {
+        "auroc_id_positive": 0.8159125416666666,
+        "aupr_id_positive": 0.5711615685142225,
+        "fpr95_ood": 0.7194375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:55": {
+      "accuracy": 0.6766666769981384,
+      "aux": {
+        "auroc_id_positive": 0.8272888958333333,
+        "aupr_id_positive": 0.5970195180977917,
+        "fpr95_ood": 0.698625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:60": {
+      "accuracy": 0.67166668176651,
+      "aux": {
+        "auroc_id_positive": 0.8118791458333334,
+        "aupr_id_positive": 0.5674985511255051,
+        "fpr95_ood": 0.73075
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:65": {
+      "accuracy": 0.70333331823349,
+      "aux": {
+        "auroc_id_positive": 0.8448947708333333,
+        "aupr_id_positive": 0.6140164204047917,
+        "fpr95_ood": 0.6534375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:70": {
+      "accuracy": 0.6913333535194397,
+      "aux": {
+        "auroc_id_positive": 0.8443791041666666,
+        "aupr_id_positive": 0.6356545839275549,
+        "fpr95_ood": 0.6819375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:75": {
+      "accuracy": 0.7213333249092102,
+      "aux": {
+        "auroc_id_positive": 0.8532709166666667,
+        "aupr_id_positive": 0.6484037455312084,
+        "fpr95_ood": 0.6814375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:80": {
+      "accuracy": 0.7179999947547913,
+      "aux": {
+        "auroc_id_positive": 0.8567011458333332,
+        "aupr_id_positive": 0.660830087121568,
+        "fpr95_ood": 0.678625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:85": {
+      "accuracy": 0.7229999899864197,
+      "aux": {
+        "auroc_id_positive": 0.8566625625,
+        "aupr_id_positive": 0.675294259644518,
+        "fpr95_ood": 0.7006875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:90": {
+      "accuracy": 0.7266666889190674,
+      "aux": {
+        "auroc_id_positive": 0.8590319791666666,
+        "aupr_id_positive": 0.6857667617519155,
+        "fpr95_ood": 0.6905
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:95": {
+      "accuracy": 0.7296666502952576,
+      "aux": {
+        "auroc_id_positive": 0.8572782083333335,
+        "aupr_id_positive": 0.6831256500073489,
+        "fpr95_ood": 0.6938125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:100": {
+      "accuracy": 0.7283333539962769,
+      "aux": {
+        "auroc_id_positive": 0.8569228125,
+        "aupr_id_positive": 0.6829622626830183,
+        "fpr95_ood": 0.6899375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:105": {
+      "accuracy": 0.7263333201408386,
+      "aux": {
+        "auroc_id_positive": 0.8577827916666666,
+        "aupr_id_positive": 0.6853605006619048,
+        "fpr95_ood": 0.6910625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:110": {
+      "accuracy": 0.7269999980926514,
+      "aux": {
+        "auroc_id_positive": 0.8574856666666666,
+        "aupr_id_positive": 0.6836408394685658,
+        "fpr95_ood": 0.688625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:115": {
+      "accuracy": 0.7283333539962769,
+      "aux": {
+        "auroc_id_positive": 0.85730925,
+        "aupr_id_positive": 0.683935671132582,
+        "fpr95_ood": 0.6875625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p5:120": {
+      "accuracy": 0.7303333282470703,
+      "aux": {
+        "auroc_id_positive": 0.8570798749999999,
+        "aupr_id_positive": 0.6840450758607403,
+        "fpr95_ood": 0.694875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:5": {
+      "accuracy": 0.4266666769981384,
+      "aux": {
+        "auroc_id_positive": 0.6878168333333333,
+        "aupr_id_positive": 0.34364678987714153,
+        "fpr95_ood": 0.8459375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:10": {
+      "accuracy": 0.5410000085830688,
+      "aux": {
+        "auroc_id_positive": 0.7421186041666666,
+        "aupr_id_positive": 0.4390302517332736,
+        "fpr95_ood": 0.784125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:15": {
+      "accuracy": 0.5643333196640015,
+      "aux": {
+        "auroc_id_positive": 0.7309588124999999,
+        "aupr_id_positive": 0.4208739875115452,
+        "fpr95_ood": 0.831125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:20": {
+      "accuracy": 0.5913333296775818,
+      "aux": {
+        "auroc_id_positive": 0.7498731666666667,
+        "aupr_id_positive": 0.4564379768219397,
+        "fpr95_ood": 0.8133125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:25": {
+      "accuracy": 0.5983333587646484,
+      "aux": {
+        "auroc_id_positive": 0.7643585416666667,
+        "aupr_id_positive": 0.48565489041591925,
+        "fpr95_ood": 0.77025
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:30": {
+      "accuracy": 0.6119999885559082,
+      "aux": {
+        "auroc_id_positive": 0.7348900416666666,
+        "aupr_id_positive": 0.3939155531029183,
+        "fpr95_ood": 0.7906875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:35": {
+      "accuracy": 0.609666645526886,
+      "aux": {
+        "auroc_id_positive": 0.7814084166666667,
+        "aupr_id_positive": 0.5060520713859662,
+        "fpr95_ood": 0.743375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:40": {
+      "accuracy": 0.6466666460037231,
+      "aux": {
+        "auroc_id_positive": 0.7900441458333333,
+        "aupr_id_positive": 0.5340171701012568,
+        "fpr95_ood": 0.72825
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:45": {
+      "accuracy": 0.6166666746139526,
+      "aux": {
+        "auroc_id_positive": 0.7580161458333333,
+        "aupr_id_positive": 0.4783758896644859,
+        "fpr95_ood": 0.8116875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:50": {
+      "accuracy": 0.6426666378974915,
+      "aux": {
+        "auroc_id_positive": 0.7983720833333334,
+        "aupr_id_positive": 0.539996338728469,
+        "fpr95_ood": 0.7606875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:55": {
+      "accuracy": 0.6660000085830688,
+      "aux": {
+        "auroc_id_positive": 0.8045000208333333,
+        "aupr_id_positive": 0.560896233238834,
+        "fpr95_ood": 0.7208125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:60": {
+      "accuracy": 0.6813333630561829,
+      "aux": {
+        "auroc_id_positive": 0.8179593333333334,
+        "aupr_id_positive": 0.5548600075113064,
+        "fpr95_ood": 0.6815
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:65": {
+      "accuracy": 0.7016666531562805,
+      "aux": {
+        "auroc_id_positive": 0.8288869999999998,
+        "aupr_id_positive": 0.5890342482409839,
+        "fpr95_ood": 0.6490625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:70": {
+      "accuracy": 0.7213333249092102,
+      "aux": {
+        "auroc_id_positive": 0.8361755625,
+        "aupr_id_positive": 0.6119531850768726,
+        "fpr95_ood": 0.6869375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:75": {
+      "accuracy": 0.7333333492279053,
+      "aux": {
+        "auroc_id_positive": 0.8531195624999999,
+        "aupr_id_positive": 0.6431902539448794,
+        "fpr95_ood": 0.64475
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:80": {
+      "accuracy": 0.746666669845581,
+      "aux": {
+        "auroc_id_positive": 0.86767325,
+        "aupr_id_positive": 0.6780656148644921,
+        "fpr95_ood": 0.618625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:85": {
+      "accuracy": 0.7446666955947876,
+      "aux": {
+        "auroc_id_positive": 0.8641669583333333,
+        "aupr_id_positive": 0.6790359638311657,
+        "fpr95_ood": 0.6350625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:90": {
+      "accuracy": 0.7523333430290222,
+      "aux": {
+        "auroc_id_positive": 0.8667348750000001,
+        "aupr_id_positive": 0.6862182380134682,
+        "fpr95_ood": 0.62575
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:95": {
+      "accuracy": 0.7490000128746033,
+      "aux": {
+        "auroc_id_positive": 0.8659812916666667,
+        "aupr_id_positive": 0.6844212048810996,
+        "fpr95_ood": 0.6435
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:100": {
+      "accuracy": 0.75,
+      "aux": {
+        "auroc_id_positive": 0.8654325208333334,
+        "aupr_id_positive": 0.6827755807161068,
+        "fpr95_ood": 0.641
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:105": {
+      "accuracy": 0.7506666779518127,
+      "aux": {
+        "auroc_id_positive": 0.8660186666666665,
+        "aupr_id_positive": 0.6843958994561806,
+        "fpr95_ood": 0.645625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:110": {
+      "accuracy": 0.750333309173584,
+      "aux": {
+        "auroc_id_positive": 0.8658580208333335,
+        "aupr_id_positive": 0.6845337086115197,
+        "fpr95_ood": 0.6368125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:115": {
+      "accuracy": 0.750333309173584,
+      "aux": {
+        "auroc_id_positive": 0.8657462083333334,
+        "aupr_id_positive": 0.6841459852045348,
+        "fpr95_ood": 0.6439375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p1:120": {
+      "accuracy": 0.7523333430290222,
+      "aux": {
+        "auroc_id_positive": 0.8662758958333332,
+        "aupr_id_positive": 0.6861230511982614,
+        "fpr95_ood": 0.645875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:5": {
+      "accuracy": 0.42100000381469727,
+      "aux": {
+        "auroc_id_positive": 0.6638297916666667,
+        "aupr_id_positive": 0.32244846548938144,
+        "fpr95_ood": 0.8813125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:10": {
+      "accuracy": 0.5083333253860474,
+      "aux": {
+        "auroc_id_positive": 0.71349675,
+        "aupr_id_positive": 0.4081410387097996,
+        "fpr95_ood": 0.8438125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:15": {
+      "accuracy": 0.5666666626930237,
+      "aux": {
+        "auroc_id_positive": 0.7135167291666666,
+        "aupr_id_positive": 0.415883820459399,
+        "fpr95_ood": 0.8626875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:20": {
+      "accuracy": 0.5866666436195374,
+      "aux": {
+        "auroc_id_positive": 0.7249020833333333,
+        "aupr_id_positive": 0.408387408222233,
+        "fpr95_ood": 0.8180625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:25": {
+      "accuracy": 0.5893333554267883,
+      "aux": {
+        "auroc_id_positive": 0.7260934791666668,
+        "aupr_id_positive": 0.44584304961038435,
+        "fpr95_ood": 0.8303125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:30": {
+      "accuracy": 0.5823333263397217,
+      "aux": {
+        "auroc_id_positive": 0.725111625,
+        "aupr_id_positive": 0.4427209898488437,
+        "fpr95_ood": 0.82925
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:35": {
+      "accuracy": 0.5856666564941406,
+      "aux": {
+        "auroc_id_positive": 0.7412462708333333,
+        "aupr_id_positive": 0.4561819105435976,
+        "fpr95_ood": 0.82525
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:40": {
+      "accuracy": 0.5960000157356262,
+      "aux": {
+        "auroc_id_positive": 0.7278598541666667,
+        "aupr_id_positive": 0.44667466462892624,
+        "fpr95_ood": 0.8264375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:45": {
+      "accuracy": 0.621666669845581,
+      "aux": {
+        "auroc_id_positive": 0.7528395416666667,
+        "aupr_id_positive": 0.4805626337693253,
+        "fpr95_ood": 0.807375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:50": {
+      "accuracy": 0.6546666622161865,
+      "aux": {
+        "auroc_id_positive": 0.7705629791666666,
+        "aupr_id_positive": 0.5009524006930774,
+        "fpr95_ood": 0.76925
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:55": {
+      "accuracy": 0.6639999747276306,
+      "aux": {
+        "auroc_id_positive": 0.7726839583333335,
+        "aupr_id_positive": 0.5103838474406496,
+        "fpr95_ood": 0.77975
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:60": {
+      "accuracy": 0.6909999847412109,
+      "aux": {
+        "auroc_id_positive": 0.7836670625000001,
+        "aupr_id_positive": 0.5277769147452928,
+        "fpr95_ood": 0.7588125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:65": {
+      "accuracy": 0.6883333325386047,
+      "aux": {
+        "auroc_id_positive": 0.796624625,
+        "aupr_id_positive": 0.5243201968612292,
+        "fpr95_ood": 0.720875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:70": {
+      "accuracy": 0.7133333086967468,
+      "aux": {
+        "auroc_id_positive": 0.8040356041666666,
+        "aupr_id_positive": 0.5665163283395369,
+        "fpr95_ood": 0.7360625
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:75": {
+      "accuracy": 0.7310000061988831,
+      "aux": {
+        "auroc_id_positive": 0.8318949583333335,
+        "aupr_id_positive": 0.6136917403843369,
+        "fpr95_ood": 0.6866875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:80": {
+      "accuracy": 0.7556666731834412,
+      "aux": {
+        "auroc_id_positive": 0.8525337083333334,
+        "aupr_id_positive": 0.645850919987411,
+        "fpr95_ood": 0.6463125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:85": {
+      "accuracy": 0.7546666860580444,
+      "aux": {
+        "auroc_id_positive": 0.8569286458333333,
+        "aupr_id_positive": 0.6579589391511386,
+        "fpr95_ood": 0.643875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:90": {
+      "accuracy": 0.7590000033378601,
+      "aux": {
+        "auroc_id_positive": 0.8576700208333334,
+        "aupr_id_positive": 0.6618065471570586,
+        "fpr95_ood": 0.6346875
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:95": {
+      "accuracy": 0.7599999904632568,
+      "aux": {
+        "auroc_id_positive": 0.8584811875,
+        "aupr_id_positive": 0.6614348313220726,
+        "fpr95_ood": 0.6504375
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:100": {
+      "accuracy": 0.7580000162124634,
+      "aux": {
+        "auroc_id_positive": 0.8583278749999999,
+        "aupr_id_positive": 0.6606576447596567,
+        "fpr95_ood": 0.6404375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:105": {
+      "accuracy": 0.7580000162124634,
+      "aux": {
+        "auroc_id_positive": 0.8588141041666667,
+        "aupr_id_positive": 0.662325582756085,
+        "fpr95_ood": 0.6359375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:110": {
+      "accuracy": 0.7583333253860474,
+      "aux": {
+        "auroc_id_positive": 0.8590217916666667,
+        "aupr_id_positive": 0.6621598861361335,
+        "fpr95_ood": 0.636375
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:115": {
+      "accuracy": 0.7576666474342346,
+      "aux": {
+        "auroc_id_positive": 0.8587879999999999,
+        "aupr_id_positive": 0.6612026978399053,
+        "fpr95_ood": 0.638125
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:120": {
+      "accuracy": 0.7599999904632568,
+      "aux": {
+        "auroc_id_positive": 0.8591924166666667,
+        "aupr_id_positive": 0.6631551935687922,
+        "fpr95_ood": 0.6458125
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar100-oe_w0p02:best_id": {
+      "accuracy": 0.76,
+      "aux": {
+        "auroc_id_positive": 0.8583630624999998,
+        "aupr_id_positive": 0.6593772115289427,
+        "fpr95_ood": 0.6353125
+      },
+      "eligible": true
+    },
+    "runs/oe_scratch/cifar100-oe_joint_refine_w0.1": {
+      "accuracy": 0.7416666746139526,
+      "aux": {
+        "auroc_id_positive": 0.8616196250000001,
+        "aupr_id_positive": 0.6875558197385684,
+        "fpr95_ood": 0.67725
+      },
+      "eligible": false
+    },
+    "runs/oe_scratch/cifar100-oe_joint_refine_w0.02": {
+      "accuracy": 0.7476666569709778,
+      "aux": {
+        "auroc_id_positive": 0.8649158541666667,
+        "aupr_id_positive": 0.6904991295807617,
+        "fpr95_ood": 0.662875
+      },
+      "eligible": false
+    }
+  },
+  "selection": "After convergence: require within 1pp of converged CE dev accuracy. Prefer eligible constant-weight joint-from-scratch models, maximize auxiliary MSP AUROC within this family (higher ID dev accuracy, then earlier epoch tie break). Only use lower-weight joint refinement if no fixed-weight model qualifies. One model and MSP per task.",
+  "stage": "from-scratch joint OE",
+  "caveat": "Historical SVHN/DTD are observed benchmarks; exploration is disclosed.",
+  "locked_utc": "2026-12-08T09:27:43.296235+00:00"
+}

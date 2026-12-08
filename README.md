@@ -1,43 +1,40 @@
-# OOD Detection and Selective Prediction
+# Teaching a Classifier to Reject Unknown Images
 
-Course project: **Teaching an Image Classifier to Know What It Does Not Know**.
-We train separate CIFAR-adapted ResNet-18 classifiers on CIFAR-10 and CIFAR-100 and evaluate OOD detection on SVHN and DTD.
+Course project by Zhiyang Wang, Yinfan Chen and Ziyang Xu. The final experiment adapts Outlier Exposure (OE) to CIFAR-10 and CIFAR-100 ResNet-18 models, jointly trained from random initialization. Each task has a converged CE reference and a single locked OE checkpoint for both OOD benchmarks.
 
-## Third-stage progress
+## Final results: identical MSP scoring
 
-The repository now includes the third-stage source snapshot, tests, measured result tables, archived selection protocols, and the revised one-page report.
+所有主表模型均用 MSP，越大越倾向ID。AUROC↑、FPR95↓；FPR95采用原文OOD为正类口径（约95%异常召回时的ID误报率）。
 
-- [One-page progress report](reports/pre3/progress_report3_final.pdf)
-- [Complete measured results: 14 model/score pairs per task](reports/pre3/all_results.csv)
-- [Reproduction instructions](README_PRE3.md)
-- [Final OOD-first protocol](reports/pre3/evidence/protocol_ood.json) and [selection lock](reports/pre3/evidence/selection_lock.json)
-- [Archived training log](reports/pre3/evidence/training.log) and [remote test log](reports/pre3/evidence/tests.log)
+| ID / model (all MSP) | Accuracy % | SVHN AUC / FPR95 | DTD AUC / FPR95 |
+| --- | --- | --- | --- |
+| C10 baseline | 94.57 | 0.9149 / 0.2491 | 0.9029 / 0.3179 |
+| C10 oe | 94.22 | 0.9763 / 0.0621 | 0.9881 / 0.0364 |
+| C100 baseline | 76.69 | 0.8238 / 0.4877 | 0.7802 / 0.6008 |
+| C100 oe | 75.66 | 0.9413 / 0.2359 | 0.8822 / 0.4525 |
 
-All ten new runs add five epochs to the corresponding Standard checkpoint. The suite compares CE-only, Energy with sequential/frozen BN, and Outlier Exposure (OE) at weights 0.1/0.5. CE and both OE variants freeze BN running statistics. Both tasks selected OE(0.5)+MSP using development/auxiliary-validation AUROC before this stage's test re-evaluation.
+FPR95 here follows OE Section 4.1: OOD-positive, ID false alarms at approximately 95% OOD recall. It differs from the old ID-recall95 convention; both definitions are retained in the raw evidence. ID accuracy decreases by **0.35 / 1.03 percentage points**. This is a one-seed, exploratory benchmark study with a different backbone/data setup from the original paper.
 
-On CIFAR-10, the selected detector improves AUROC/FPR95 over Standard and CE-only controls, with lower classification accuracy. CIFAR-100 improves on SVHN but loses DTD AUROC and accuracy. These are exploratory single-seed results, not a claim of improvement on every reliability metric. SVHN/DTD and the original ID holdout were already inspected in Milestone 2.
+## Final report and presentation
 
-The Tiny ImageNet exclusion loader now strips inline comments and rejects unknown classes. The archived Milestone 2 loader removed zero classes despite the intended exclusions. The corrected full pools contain 88,500/80,500 images for CIFAR-10/100 before holding out auxiliary classes. Historical Milestone 2 files are retained unchanged and must be read with this correction.
+See [the two-page report](reports/final/Final_Report_OE.pdf), [editable English slides](reports/final/Final_Presentation_OE.pptx), [five-minute English script](reports/final/5分钟英文讲稿.md), and [Chinese Q&A](reports/final/答辩问答.md). The six main slides cover the full project, accept/reject demo, paired metrics, MSP distributions, ID UMAP, difficulties, solutions and lessons; two extra slides are question backups. Materials are generated locally under `deliverables/oe_final` and published under `reports/final`.
 
-## Run and reproduce
+## Reproduce or check
 
-Install a compatible PyTorch/torchvision build for the GPU image, then:
+[README_OE_FINAL.md](README_OE_FINAL.md) gives exact training and artifact commands, data sources, splits and selection rules. A quick CPU-only check needs no datasets or weights:
 
 ```bash
-python -m pip install -r requirements-pre3.txt
-python -m unittest discover -s tests -v
-python -u -m src.pre3_diagnose
-python -u -m src.pre3_train
-python -u -m src.pre3_select_ood
-python -u -m src.pre3_evaluate
+pip install -r requirements-check.txt
+python -m src.oe_verify_scores
 ```
 
-These commands require the datasets and historical checkpoints described in [README_PRE3.md](README_PRE3.md). The tests include dataset-dependent and CUDA-dependent checks; they are not a data-free CPU-only suite. The new training/evaluation scripts expect CUDA. This repository does not include datasets, model weights or raw logits. Published CSVs and logs support inspection, but independently recomputing the reported metrics requires the separate reproducibility archive or rerunning the experiments.
+For training, install `requirements-final.txt`, prepare CIFAR/SVHN/DTD/Tiny ImageNet and the author-provided 300K image pool. Run `src.oe_revision_prepare`, then `src.oe_scratch` as documented. Final weights are 0.5 for C10 and 0.02 for C100; all start with OE in the first batch and run through the convergence check. Selection uses ID development accuracy and held-out auxiliary MSP AUROC, with no per-OOD-test model choice. Dataset pixels, large checkpoints and the original paper PDF are omitted from GitHub. The separate full local reproduction archive includes selected weights and raw logits.
 
-The canonical submitted report is `reports/pre3/progress_report3_final.pdf`. `src.pre3_report` generates a draft from local run outputs; review its wording and repository references before using it as a replacement.
+## Earlier stages and references
 
-## Historical stage
+The submitted third report remains [reports/pre3/progress_report3_final.pdf](reports/pre3/progress_report3_final.pdf), with [third-stage documentation](README_PRE3.md). The [starter README](README_STARTER.md) describes earlier data setup; its short training commands are historical, not the final protocol.
 
-[Milestone 2 report](runs/pre2_milestone_report.md) and [results](runs/results_summary.csv) remain available. `src.train` / `src.evaluate` are the earlier training/evaluation entry points; third-stage experiments use `src.pre3_*`.
+- [OE paper](https://arxiv.org/abs/1812.04606), especially Appendix C for joint training from scratch.
+- [Official OE implementation](https://github.com/hendrycks/outlier-exposure).
 
-This repository is for coursework and experimentation, not a production system.
+The final study reproduces the core OE idea, not the paper's original architecture or exact numerical results. Logs include unsuccessful weight settings. Tests and independent score checks cover the OE loss, augmentation, convergence rules, and the two FPR95 definitions.

@@ -1,0 +1,40 @@
+{
+  "stage": "Converged CE and from-scratch joint OE; official two-stage reference after CE convergence",
+  "primary_score": "MSP for baseline and every OE model; Energy paired supplementary only",
+  "id_tasks": [
+    "cifar10",
+    "cifar100"
+  ],
+  "id_split": "45000 train, 3000 development, 2000 calibration",
+  "test_sets": [
+    "SVHN",
+    "DTD"
+  ],
+  "initialization": "same parameter-state SHA256 and ID augmentation RNG for matched scratch CE/OE",
+  "training": {
+    "batch_id": 128,
+    "batch_aux": 256,
+    "oe_weight": 0.5,
+    "sgd_lr": 0.1,
+    "anneal_epochs": 100,
+    "min_lr": 1e-05,
+    "min_tail_epochs": 20,
+    "max_tail_epochs": 60,
+    "momentum": 0.9,
+    "nesterov": true,
+    "weight_decay": 0.0005
+  },
+  "selection": "ID dev accuracy within1pp of converged CE; prefer fixed-weight scratch family; maximize auxiliary MSP AUROC, higher dev accuracy and earlier epoch ties; refinement only if no fixed model qualifies.",
+  "scope": "Joint from scratch is a tested variant; the official implementation first pretrains ID then fine-tunes OE. No claim of exact original-paper numerical reproduction.",
+  "historical_test_caveat": "SVHN/DTD already observed in previous stages; exploratory comparison, no fresh blind-test claim",
+  "aux_data_audit_sha256": "151d240828dbe016e9b825d923de55a055856ac9e1e64a6e65a8a6d47e7cd356",
+  "official_code_sha256": "93e02895bf0cf8a6f4167b569d79457ad27c31cd69d7a3db3775b4589a4a2ecc",
+  "validation_adaptive_trials": [
+    "CIFAR100 joint-from-scratch weight 0.1, same initialization/ID stream/schedule as weight 0.5; motivated by late-stage ID development cost of weight 0.5. No new checkpoint test results have been inspected.",
+    "CIFAR100 fixed joint weight 0.02, same scratch initialization and schedule; added because weight0.1 at epoch82 remains about1.5pp below matched CE at the same epoch. Keep the 1pp final dev gate rather than relaxing it. No new test scores inspected."
+  ],
+  "selection_preference": "Eligible fixed-weight joint-from-scratch model first; lower-weight refinement is fallback if none passes. Within family choose auxiliary MSP AUROC with FPR95 tie-break. Matches requested simple from-scratch story; declared before any new test evaluation.",
+  "main_fpr95": "OE paper Section 4.1: OOD-positive, ID false-alarm rate at nearest 95% OOD recall following official helper. Legacy ID-recall95 OOD acceptance remains separately labelled.",
+  "auroc": "Numerically invariant to simultaneously swapping positive class and score direction; use identical raw MSP for all main models.",
+  "metric_change_before_new_test_evaluation": true
+}

@@ -1,0 +1,14 @@
+{
+  "auxiliary_images": 299963,
+  "test_sets": {
+    "svhn": {
+      "test_images": 26032,
+      "exact_pixel_duplicates": []
+    },
+    "dtd": {
+      "test_images": 1880,
+      "exact_pixel_duplicates": []
+    }
+  },
+  "scope": "Exact RGB 32x32 pixel identity only; does not guarantee no near-duplicates or semantic overlap. No scores or test labels used."
+}

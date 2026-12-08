@@ -1,0 +1,8 @@
+{
+  "id_index": 0,
+  "ood_index": 0,
+  "threshold": 0.24132819003312972,
+  "id_score": 0.999791201174866,
+  "ood_score": 0.16330095587261573,
+  "selection": "First accepted-correct ID and first rejected SVHN, illustrative only"
+}

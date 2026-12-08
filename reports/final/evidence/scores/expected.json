@@ -1,0 +1,234 @@
+{
+  "main_score": "msp",
+  "main_fpr95": "OE paper: OOD-positive, ID false alarms at nearest 95% OOD recall",
+  "models": {
+    "cifar10": {
+      "baseline": {
+        "accuracy": 0.9457,
+        "ood": {
+          "svhn": {
+            "msp": {
+              "auroc_id_positive": 0.914914520590043,
+              "aupr_id_positive": 0.845173711766908,
+              "fpr95_ood": 0.5268515673017824,
+              "ood_acceptance_at_cal_threshold": 0.5470574677320221,
+              "n_id": 10000,
+              "n_ood": 26032,
+              "auroc_ood_positive": 0.9149145205900431,
+              "aupr_ood_positive": 0.9509173713694733,
+              "fpr95_paper": 0.2491
+            },
+            "energy": {
+              "auroc_id_positive": 0.9162848378918254,
+              "aupr_id_positive": 0.8141497462207732,
+              "fpr95_ood": 0.43738475722188075,
+              "ood_acceptance_at_cal_threshold": 0.4577443146896128,
+              "n_id": 10000,
+              "n_ood": 26032,
+              "auroc_ood_positive": 0.9162848378918255,
+              "aupr_ood_positive": 0.9581143697319869,
+              "fpr95_paper": 0.3151
+            }
+          },
+          "dtd": {
+            "msp": {
+              "auroc_id_positive": 0.9029070212765957,
+              "aupr_id_positive": 0.9777598087872346,
+              "fpr95_ood": 0.5473404255319149,
+              "ood_acceptance_at_cal_threshold": 0.5627659574468085,
+              "n_id": 10000,
+              "n_ood": 1880,
+              "auroc_ood_positive": 0.9029070212765957,
+              "aupr_ood_positive": 0.6073509727058357,
+              "fpr95_paper": 0.3179
+            },
+            "energy": {
+              "auroc_id_positive": 0.9067085106382979,
+              "aupr_id_positive": 0.9753959603024341,
+              "fpr95_ood": 0.41329787234042553,
+              "ood_acceptance_at_cal_threshold": 0.4271276595744681,
+              "n_id": 10000,
+              "n_ood": 1880,
+              "auroc_ood_positive": 0.9067085106382979,
+              "aupr_ood_positive": 0.6994875106661809,
+              "fpr95_paper": 0.4414
+            }
+          }
+        },
+        "score_file": "cifar10-baseline.npz",
+        "score_sha256": "95183079335bf5a8644689180345c3299edb37ca5e34ea63e88317eddb25b2fc",
+        "checkpoint_sha256": "88a6c1e4f019d9c3d31f9d5d358e0c3102dc6ecb57dde13920f94bfd776472ee"
+      },
+      "oe": {
+        "accuracy": 0.9422,
+        "ood": {
+          "svhn": {
+            "msp": {
+              "auroc_id_positive": 0.976286889213276,
+              "aupr_id_positive": 0.9707639367440244,
+              "fpr95_ood": 0.0903119237861094,
+              "ood_acceptance_at_cal_threshold": 0.09761063306699447,
+              "n_id": 10000,
+              "n_ood": 26032,
+              "auroc_ood_positive": 0.976286889213276,
+              "aupr_ood_positive": 0.9834748474850368,
+              "fpr95_paper": 0.0621
+            },
+            "energy": {
+              "auroc_id_positive": 0.9773982406269207,
+              "aupr_id_positive": 0.9725389165050409,
+              "fpr95_ood": 0.07867240319606637,
+              "ood_acceptance_at_cal_threshold": 0.08743085433312846,
+              "n_id": 10000,
+              "n_ood": 26032,
+              "auroc_ood_positive": 0.9773982406269207,
+              "aupr_ood_positive": 0.983557278010263,
+              "fpr95_paper": 0.0581
+            }
+          },
+          "dtd": {
+            "msp": {
+              "auroc_id_positive": 0.9881091489361703,
+              "aupr_id_positive": 0.997876855985677,
+              "fpr95_ood": 0.032446808510638296,
+              "ood_acceptance_at_cal_threshold": 0.03563829787234043,
+              "n_id": 10000,
+              "n_ood": 1880,
+              "auroc_ood_positive": 0.9881091489361703,
+              "aupr_ood_positive": 0.9094382068697517,
+              "fpr95_paper": 0.0364
+            },
+            "energy": {
+              "auroc_id_positive": 0.9878584042553192,
+              "aupr_id_positive": 0.9978492150202747,
+              "fpr95_ood": 0.02872340425531915,
+              "ood_acceptance_at_cal_threshold": 0.032446808510638296,
+              "n_id": 10000,
+              "n_ood": 1880,
+              "auroc_ood_positive": 0.9878584042553192,
+              "aupr_ood_positive": 0.8998142749995923,
+              "fpr95_paper": 0.0363
+            }
+          }
+        },
+        "score_file": "cifar10-oe.npz",
+        "score_sha256": "df60a844eb166f9d45de031fbd86b8575d5e3082b5ea50dd242e4e59ae919068",
+        "checkpoint_sha256": "4434409f6d45e578dfa27460e4119dbf55dc37872233fd0ec5e6f7cf12757a4a"
+      }
+    },
+    "cifar100": {
+      "baseline": {
+        "accuracy": 0.7669,
+        "ood": {
+          "svhn": {
+            "msp": {
+              "auroc_id_positive": 0.8238447026736324,
+              "aupr_id_positive": 0.7396731059149426,
+              "fpr95_ood": 0.7457360172095882,
+              "ood_acceptance_at_cal_threshold": 0.7375921942224954,
+              "n_id": 10000,
+              "n_ood": 26032,
+              "auroc_ood_positive": 0.8238447026736324,
+              "aupr_ood_positive": 0.9006992269359538,
+              "fpr95_paper": 0.4877
+            },
+            "energy": {
+              "auroc_id_positive": 0.8616802512292563,
+              "aupr_id_positive": 0.7873037992537455,
+              "fpr95_ood": 0.6815842040565457,
+              "ood_acceptance_at_cal_threshold": 0.6847725875845113,
+              "n_id": 10000,
+              "n_ood": 26032,
+              "auroc_ood_positive": 0.8616802512292563,
+              "aupr_ood_positive": 0.9236327999464019,
+              "fpr95_paper": 0.4289
+            }
+          },
+          "dtd": {
+            "msp": {
+              "auroc_id_positive": 0.7801777659574468,
+              "aupr_id_positive": 0.9503048185833012,
+              "fpr95_ood": 0.8106382978723404,
+              "ood_acceptance_at_cal_threshold": 0.8042553191489362,
+              "n_id": 10000,
+              "n_ood": 1880,
+              "auroc_ood_positive": 0.7801777659574468,
+              "aupr_ood_positive": 0.35466785159774417,
+              "fpr95_paper": 0.6008
+            },
+            "energy": {
+              "auroc_id_positive": 0.7875556914893618,
+              "aupr_id_positive": 0.9513346427446512,
+              "fpr95_ood": 0.8111702127659575,
+              "ood_acceptance_at_cal_threshold": 0.8138297872340425,
+              "n_id": 10000,
+              "n_ood": 1880,
+              "auroc_ood_positive": 0.7875556914893617,
+              "aupr_ood_positive": 0.3708026937424091,
+              "fpr95_paper": 0.6213
+            }
+          }
+        },
+        "score_file": "cifar100-baseline.npz",
+        "score_sha256": "c73949ee3726aeb79a0d3d0b1dbd4e85a15aad65045217ea6679832501f4bb9d",
+        "checkpoint_sha256": "cb5f1dda2e9a79e847056283fe62c0f39a7f55538a388dd5711b02924f488c26"
+      },
+      "oe": {
+        "accuracy": 0.7566,
+        "ood": {
+          "svhn": {
+            "msp": {
+              "auroc_id_positive": 0.9412944913952059,
+              "aupr_id_positive": 0.8975299891568941,
+              "fpr95_ood": 0.33627842655193607,
+              "ood_acceptance_at_cal_threshold": 0.3053165334972342,
+              "n_id": 10000,
+              "n_ood": 26032,
+              "auroc_ood_positive": 0.9412944913952059,
+              "aupr_ood_positive": 0.9712619111844036,
+              "fpr95_paper": 0.2359
+            },
+            "energy": {
+              "auroc_id_positive": 0.9526862323294407,
+              "aupr_id_positive": 0.9177778694780108,
+              "fpr95_ood": 0.2775046097111248,
+              "ood_acceptance_at_cal_threshold": 0.2570298094652735,
+              "n_id": 10000,
+              "n_ood": 26032,
+              "auroc_ood_positive": 0.9526862323294406,
+              "aupr_ood_positive": 0.9763280580643423,
+              "fpr95_paper": 0.1883
+            }
+          },
+          "dtd": {
+            "msp": {
+              "auroc_id_positive": 0.8821869680851063,
+              "aupr_id_positive": 0.9739577558104675,
+              "fpr95_ood": 0.5372340425531915,
+              "ood_acceptance_at_cal_threshold": 0.5132978723404256,
+              "n_id": 10000,
+              "n_ood": 1880,
+              "auroc_ood_positive": 0.8821869680851064,
+              "aupr_ood_positive": 0.6200062866150555,
+              "fpr95_paper": 0.4525
+            },
+            "energy": {
+              "auroc_id_positive": 0.8948343617021277,
+              "aupr_id_positive": 0.9771903779158428,
+              "fpr95_ood": 0.5143617021276595,
+              "ood_acceptance_at_cal_threshold": 0.4952127659574468,
+              "n_id": 10000,
+              "n_ood": 1880,
+              "auroc_ood_positive": 0.8948343617021276,
+              "aupr_ood_positive": 0.6484267209058244,
+              "fpr95_paper": 0.3997
+            }
+          }
+        },
+        "score_file": "cifar100-oe.npz",
+        "score_sha256": "ce5ef4677fc76d6009f9e66bd3635c5c5ff1b52e795d22bae0c37fe8da10047a",
+        "checkpoint_sha256": "fe32c8ad349a8c256b6798488456f54f62924d29a8aff2cac2e34ea18eb6c36d"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "epoch": 120,
+  "dev": {
+    "accuracy": 0.7599999904632568,
+    "msp": {
+      "auroc_id_positive": 0.8591924166666667,
+      "aupr_id_positive": 0.6631551935687922,
+      "fpr95_ood": 0.6458125
+    }
+  },
+  "eligible": true,
+  "baseline_accuracy": 0.7696666717529297,
+  "gate": 0.7596666717529297
+}

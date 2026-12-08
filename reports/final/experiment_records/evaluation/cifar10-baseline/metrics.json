@@ -1,0 +1,125 @@
+{
+  "task": "cifar10",
+  "model": "baseline",
+  "checkpoint": "runs/oe_scratch/cifar10-ce/best_id.pt",
+  "checkpoint_sha256": "88a6c1e4f019d9c3d31f9d5d358e0c3102dc6ecb57dde13920f94bfd776472ee",
+  "checkpoint_epoch": 91,
+  "id_raw": {
+    "accuracy": 0.9457,
+    "ece": 0.030383367444771974,
+    "nll": 0.20764036274118353,
+    "msp": {
+      "aurc": 0.007320997784608068,
+      "risk80": 0.00775,
+      "risk90": 0.017777777777777778,
+      "risk95": 0.029894736842105262
+    },
+    "energy": {
+      "aurc": 0.01073873761694353,
+      "risk80": 0.011625,
+      "risk90": 0.020777777777777777,
+      "risk95": 0.03252631578947368
+    }
+  },
+  "id_calibrated": {
+    "accuracy": 0.9457,
+    "ece": 0.009302524458488783,
+    "nll": 0.17933163827552012,
+    "msp": {
+      "aurc": 0.007764478762350655,
+      "risk80": 0.007625,
+      "risk90": 0.018,
+      "risk95": 0.03
+    },
+    "energy": {
+      "aurc": 0.010929552763564566,
+      "risk80": 0.012,
+      "risk90": 0.021333333333333333,
+      "risk95": 0.03336842105263158
+    }
+  },
+  "calibration": {
+    "temperature": 1.433117278358067,
+    "cal_nll_before": 0.1961286691016101,
+    "cal_nll_after": 0.17146642345276253,
+    "bounds": [
+      0.05,
+      10.0
+    ],
+    "boundary_hit": false,
+    "fit_data": "2000 original ID validation samples; no test labels used"
+  },
+  "ood": {
+    "svhn": {
+      "msp": {
+        "auroc_id_positive": 0.914914520590043,
+        "aupr_id_positive": 0.845173711766908,
+        "fpr95_ood": 0.5268515673017824,
+        "ood_acceptance_at_cal_threshold": 0.5470574677320221,
+        "n_id": 10000,
+        "n_ood": 26032,
+        "auroc_ood_positive": 0.9149145205900431,
+        "aupr_ood_positive": 0.9509173713694733,
+        "fpr95_paper": 0.2491
+      },
+      "energy": {
+        "auroc_id_positive": 0.9162848378918254,
+        "aupr_id_positive": 0.8141497462207732,
+        "fpr95_ood": 0.43738475722188075,
+        "ood_acceptance_at_cal_threshold": 0.4577443146896128,
+        "n_id": 10000,
+        "n_ood": 26032,
+        "auroc_ood_positive": 0.9162848378918255,
+        "aupr_ood_positive": 0.9581143697319869,
+        "fpr95_paper": 0.3151
+      }
+    },
+    "dtd": {
+      "msp": {
+        "auroc_id_positive": 0.9029070212765957,
+        "aupr_id_positive": 0.9777598087872346,
+        "fpr95_ood": 0.5473404255319149,
+        "ood_acceptance_at_cal_threshold": 0.5627659574468085,
+        "n_id": 10000,
+        "n_ood": 1880,
+        "auroc_ood_positive": 0.9029070212765957,
+        "aupr_ood_positive": 0.6073509727058357,
+        "fpr95_paper": 0.3179
+      },
+      "energy": {
+        "auroc_id_positive": 0.9067085106382979,
+        "aupr_id_positive": 0.9753959603024341,
+        "fpr95_ood": 0.41329787234042553,
+        "ood_acceptance_at_cal_threshold": 0.4271276595744681,
+        "n_id": 10000,
+        "n_ood": 1880,
+        "auroc_ood_positive": 0.9067085106382979,
+        "aupr_ood_positive": 0.6994875106661809,
+        "fpr95_paper": 0.4414
+      }
+    }
+  },
+  "thresholds": {
+    "msp": 0.8111454642820117,
+    "energy": 5.869686201068742
+  },
+  "selective": {
+    "msp": {
+      "target_cal_coverage": 0.95,
+      "actual_cal_coverage": 0.95,
+      "test_coverage": 0.9536,
+      "test_error": 0.031145134228187918
+    },
+    "energy": {
+      "target_cal_coverage": 0.95,
+      "actual_cal_coverage": 0.95,
+      "test_coverage": 0.9526,
+      "test_error": 0.033697249632584504
+    }
+  },
+  "timestamp_utc": "2026-12-08T09:27:51.594597+00:00",
+  "score_temperature": 1.0,
+  "primary_results": "raw logits; calibration shown separately",
+  "seconds": 6.965139627456665,
+  "fpr95_convention": "Main: OOD-positive / ID false alarms at nearest 95% OOD recall, as OE paper; fpr95_ood is legacy ID-recall95 and retained separately."
+}

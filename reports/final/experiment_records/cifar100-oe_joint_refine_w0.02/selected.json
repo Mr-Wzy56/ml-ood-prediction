@@ -1,0 +1,12 @@
+{
+  "epoch": 7,
+  "dev_accuracy": 0.7476666569709778,
+  "aux_msp": {
+    "auroc_id_positive": 0.8649158541666667,
+    "aupr_id_positive": 0.6904991295807617,
+    "fpr95_ood": 0.662875
+  },
+  "eligible": false,
+  "loss": 0.10110354423522949,
+  "seconds": 39.83123254776001
+}

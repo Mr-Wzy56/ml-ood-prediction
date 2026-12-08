@@ -1,0 +1,18 @@
+{
+  "checkpoint": "runs/oe_scratch/cifar10-ce/best_id.pt",
+  "checkpoint_sha256": "88a6c1e4f019d9c3d31f9d5d358e0c3102dc6ecb57dde13920f94bfd776472ee",
+  "umap_parameters": {
+    "n_components": 2,
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "metric": "cosine",
+    "random_state": 42,
+    "transform_seed": 42,
+    "n_jobs": 1,
+    "n_epochs": 500,
+    "init": "spectral"
+  },
+  "umap_version": "0.5.12",
+  "accuracy": 0.9457,
+  "seconds": 51.206552267074585
+}

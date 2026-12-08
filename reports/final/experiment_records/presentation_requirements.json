@@ -1,0 +1,36 @@
+{
+  "target_seconds": 300,
+  "min_seconds": 240,
+  "max_seconds": 360,
+  "report_max_pages": 2,
+  "repo_url": "https://github.com/Mr-Wzy56/ml-ood-prediction",
+  "slides_language": "English, consistent with first presentation",
+  "speaker_notes": "Chinese",
+  "required_content": [
+    "whole project walkthrough",
+    "difficulties and how handled",
+    "lessons learned"
+  ],
+  "grading": {
+    "report_quality_3rd_4th": 0.3,
+    "presentation_quality_3rd_4th": 0.3,
+    "completed_work_and_reproducibility": 0.3,
+    "whole_project_tier": 0.1
+  },
+  "planned_slide_seconds": [
+    35,
+    65,
+    65,
+    40,
+    30,
+    65
+  ],
+  "planned_slides": [
+    "accept/reject demo and problem",
+    "full pipeline and OE objective",
+    "paired-MSP results",
+    "MSP distributions",
+    "ID UMAP",
+    "difficulties, solutions and lessons"
+  ]
+}

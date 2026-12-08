@@ -1,0 +1,49 @@
+{
+  "objective": "Converged CE baseline and OE-focused final report, preferably joint-from-scratch. Same MSP rule; only SVHN/DTD main tests; no KNN/Fashion in main report.",
+  "user_priority": [
+    "ID baseline must converge",
+    "OE joint-from-first-batch preferred",
+    "original-paper effect direction, not fabricated numeric replication",
+    "small measured accuracy cost",
+    "demo, metrics, histogram, UMAP; concise undergraduate report"
+  ],
+  "running": {
+    "joint_oe_weight05_session": 54283,
+    "cifar100_weight002_session": 56304,
+    "refinement_watcher_session": 28235,
+    "finish_watcher_session": 96043
+  },
+  "current_root": "runs/oe_scratch",
+  "stopped_roots_preserved": [
+    "runs/oe_revision",
+    "runs/id_converged"
+  ],
+  "next": [
+    "Allow CE/OE to reach declared low-LR plateau",
+    "Check ID cost on dev; if scratch fails consider lower weight and/or official-style fine-tune after converged CE",
+    "Lock choices on dev only, evaluate with same MSP",
+    "Regenerate OE-only final report/PPT/UMAP/demo/ZIPs"
+  ],
+  "artifacts_not_final": true,
+  "active_trainer": "src/oe_scratch.py",
+  "schedule": "100 cosine epochs then 20-60 low-LR plateau verification epochs",
+  "baseline_is_from_scratch": true,
+  "initialization_match_verified_for": [
+    "cifar100"
+  ],
+  "id_baselines_complete": true,
+  "id_development": {
+    "cifar10": 0.95333331823349,
+    "cifar100": 0.7696666717529297
+  },
+  "completed_not_selected": [
+    "cifar100-oe_w0p5",
+    "cifar100-oe_w0p1",
+    "cifar100-oe_joint_refine_w0.1",
+    "cifar100-oe_joint_refine_w0.02"
+  ],
+  "new_main_metric": "MSP; AUROC unchanged, FPR95 now OOD-positive as original OE Section4.1; old ID95 convention retained separately",
+  "expected_next": "Finish C10 weight.5 and C100 weight.02, lock choices on dev if gate passes, automatic score verification/reports via oe_finish_when_ready. No new model test scores inspected.",
+  "repository": "https://github.com/Mr-Wzy56/ml-ood-prediction",
+  "presentation": "English6 main slides, target5min, 2backups, 2page report, actual repo link"
+}

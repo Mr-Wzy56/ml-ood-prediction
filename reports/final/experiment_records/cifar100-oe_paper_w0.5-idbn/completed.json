@@ -1,0 +1,38 @@
+{
+  "config": {
+    "task": "cifar100",
+    "method": "official-style OE fine-tuning after converged ID",
+    "source": "runs/oe_scratch/cifar100-ce/best_id.pt",
+    "source_sha256": "cb5f1dda2e9a79e847056283fe62c0f39a7f55538a388dd5711b02924f488c26",
+    "parent_converged": true,
+    "epochs": 10,
+    "weight": 0.5,
+    "lr": 0.001,
+    "batch_id": 128,
+    "batch_aux": 256,
+    "bn": "ID-train-only recalibrated running statistics after joint OE",
+    "nesterov": true,
+    "augmentation": "same GPU crop+flip as scratch runs",
+    "score": "msp",
+    "accuracy_gate": 0.7596666717529297,
+    "bn_source_sha256": "e684a340ce43525d972959086a1ccd29448956b91b8ff6b746f0abf044222798",
+    "bn_images": 45000,
+    "bn_parameters_bit_identical": true,
+    "aux_source": "author cleaned 300K, exact duplicates removed"
+  },
+  "selected": {
+    "epoch": 3,
+    "dev": {
+      "accuracy": 0.6936666369438171,
+      "msp": {
+        "auroc_id_positive": 0.8091704583333333,
+        "aupr_id_positive": 0.5914181455891553,
+        "fpr95_ood": 0.773
+      }
+    },
+    "eligible": false,
+    "baseline_gate": 0.7596666717529297,
+    "parameter_check": true
+  },
+  "checkpoint_sha256": "d2b5880416365ebfbf50d67c3e576a466f3a7811adcd0a15c7af9eca1e18a689"
+}

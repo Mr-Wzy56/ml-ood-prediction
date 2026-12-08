@@ -1,0 +1,32 @@
+{
+  "cifar10": {
+    "epochs": 120,
+    "best_epoch": 91,
+    "best_dev_accuracy": 0.95333331823349,
+    "convergence": {
+      "converged": true,
+      "train_loss_window_difference": 4.4423947110771786e-05,
+      "dev_accuracy_window_difference": 0.00020000338554382324,
+      "dev_nll_improvement": 4.915893077850342e-05,
+      "recent_best_accuracy_gain": -0.0006666779518127441,
+      "windows": 10,
+      "criteria": "After 20+ epochs at minimum LR: absolute train CE window difference <= .002; dev accuracy mean difference <= .002; NLL gain <= .01; best accuracy gain <= .002. This is an operational plateau, not proof of a global optimum."
+    },
+    "best_id_sha256": "88a6c1e4f019d9c3d31f9d5d358e0c3102dc6ecb57dde13920f94bfd776472ee"
+  },
+  "cifar100": {
+    "epochs": 120,
+    "best_epoch": 114,
+    "best_dev_accuracy": 0.7696666717529297,
+    "convergence": {
+      "converged": true,
+      "train_loss_window_difference": 4.6986341476439736e-05,
+      "dev_accuracy_window_difference": 0.0005666613578796387,
+      "dev_nll_improvement": -0.0013640582561492698,
+      "recent_best_accuracy_gain": 0.0013333559036254883,
+      "windows": 10,
+      "criteria": "After 20+ epochs at minimum LR: absolute train CE window difference <= .002; dev accuracy mean difference <= .002; NLL gain <= .01; best accuracy gain <= .002. This is an operational plateau, not proof of a global optimum."
+    },
+    "best_id_sha256": "cb5f1dda2e9a79e847056283fe62c0f39a7f55538a388dd5711b02924f488c26"
+  }
+}
