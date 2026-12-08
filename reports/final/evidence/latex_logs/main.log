@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.8)  8 DEC 2026 20:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.8)  8 DEC 2026 21:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -595,13 +595,13 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
 ) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-<figures/score_distributions.pdf, id=53, 867.24pt x 404.712pt>
+<figures/score_distributions.pdf, id=55, 867.24pt x 404.712pt>
 File: figures/score_distributions.pdf Graphic file (type pdf)
 <use figures/score_distributions.pdf>
 Package pdftex.def Info: figures/score_distributions.pdf  used on input line 50
 .
 (pdftex.def)             Requested size: 410.63385pt x 191.62883pt.
-<figures/umap_id.pdf, id=54, 867.24pt x 354.12299pt>
+<figures/umap_id.pdf, id=56, 867.24pt x 354.12299pt>
 File: figures/umap_id.pdf Graphic file (type pdf)
 <use figures/umap_id.pdf>
 Package pdftex.def Info: figures/umap_id.pdf  used on input line 55.
@@ -621,11 +621,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 3D4C294A99DE9DF7AD88CDE4E05E45E4;1080.
  ) 
 Here is how much of TeX's memory you used:
- 14170 strings out of 480247
- 226563 string characters out of 5896151
- 555420 words of memory out of 5000000
- 31686 multiletter control sequences out of 15000+600000
- 527265 words of font info for 228 fonts, out of 8000000 for 9000
+ 14161 strings out of 480247
+ 226458 string characters out of 5896151
+ 560448 words of memory out of 5000000
+ 31687 multiletter control sequences out of 15000+600000
+ 530513 words of font info for 223 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  60i,9n,63p,1001b,448s stack positions out of 5000i,500n,10000p,200000b,80000s
  </root/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk>{/u
@@ -643,10 +643,10 @@ xlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist
 /fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/ur
 w/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a
 .pfb>
-Output written on build/main.pdf (2 pages, 253476 bytes).
+Output written on build/main.pdf (2 pages, 255386 bytes).
 PDF statistics:
- 278 PDF objects out of 1000 (max. 8388607)
- 123 compressed objects within 2 object streams
- 15 named destinations out of 1000 (max. 500000)
+ 280 PDF objects out of 1000 (max. 8388607)
+ 125 compressed objects within 2 object streams
+ 16 named destinations out of 1000 (max. 500000)
  67131 words of extra memory for PDF output out of 74296 (max. 10000000)
 

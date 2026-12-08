@@ -19,18 +19,27 @@
   },
   "planned_slide_seconds": [
     35,
-    65,
+    60,
     65,
     40,
     30,
-    65
+    70
   ],
   "planned_slides": [
-    "accept/reject demo and problem",
-    "full pipeline and OE objective",
-    "paired-MSP results",
+    "accept/reject demo",
+    "pipeline and OE",
+    "LaTeX main table: MSP and Energy separately",
     "MSP distributions",
     "ID UMAP",
-    "difficulties, solutions and lessons"
-  ]
+    "difficulties, solutions, lessons"
+  ],
+  "main_slides": 6,
+  "backup_slides": 3,
+  "main_scores": [
+    "msp",
+    "energy"
+  ],
+  "score_comparison": "same score only",
+  "table_display": "real pdfLaTeX crops with editable sources",
+  "energy_histogram_presented": false
 }

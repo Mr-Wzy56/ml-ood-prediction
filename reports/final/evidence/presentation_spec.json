@@ -1,16 +1,31 @@
 {
   "main_slides": 6,
-  "backup_slides": 4,
+  "backup_slides": 3,
   "planned_seconds": [
     35,
-    65,
+    60,
     65,
     40,
     30,
-    65
+    70
   ],
   "total_seconds": 300,
-  "script_words": 538,
+  "script_words": 545,
   "style": "Nature-inspired; independent course template, no Nature logo",
-  "editable_tables": true
+  "table_origin": "pdfLaTeX -> cropped PDF -> PNG",
+  "table_images": [
+    "main_results",
+    "weight_validation",
+    "bootstrap"
+  ],
+  "editable_table_sources": "latex/tables/*.tex",
+  "displayed_scores": [
+    "msp",
+    "energy"
+  ],
+  "cross_score_comparisons": false,
+  "displayed_distribution_scores": [
+    "msp"
+  ],
+  "energy_histogram_presented": false
 }

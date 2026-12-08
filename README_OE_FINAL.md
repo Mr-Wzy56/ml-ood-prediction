@@ -1,6 +1,6 @@
 # OE-focused final project
 
-主结果统一比较收敛 CE 基线与 OE 的 MSP。主表FPR95遵循原文§4.1：OOD为正类，约95% OOD召回时的ID误报率；历史ID召回95%口径单独保留。SVHN、DTD 为历史基准；不宣称全新盲测。主报告只保留接受/拒绝演示、同分数指标、MSP分布和ID UMAP。
+主结果同时展示MSP与Energy，分块比较收敛CE与OE，只进行同分数比较。模型与checkpoint选择仍使用原有辅助验证MSP，不因展示Energy而重新选模型。主表FPR95遵循原文§4.1：OOD为正类，约95% OOD召回时的ID误报率；历史ID召回95%口径单独保留。SVHN、DTD 为历史基准；不宣称全新盲测。主报告只保留接受/拒绝演示、同分数指标、MSP分布（暂不展示Energy直方图）和ID UMAP。
 
 最终重点版本为从随机初始化开始联合训练 CE+OE。官方仓库的主脚本采用先 ID 预训练再微调；原文附录 C 也验证了从头联合训练。本项目对应附录 C 的设置，但网络与辅助数据仍有差别，不宣称完整数值复现。`oe_paper_finetune.py` 是需要时使用的原文式参照，必须等父 ID 模型通过收敛检查。
 
@@ -21,7 +21,7 @@ parquet来源的不可变commit、大小及SHA256保存在 `references/oe_origin
 2. `python -u -m src.oe_scratch --mode ce`：纯ID、随机初始化，先C100再C10。
 3. `python -u -m src.oe_scratch --mode oe --weight .5`：同样初始化和ID批次，第一轮起联合OE。最终CIFAR-10使用0.5；CIFAR-100另运行 `python -u -m src.oe_scratch --mode oe --weight .02 --tasks cifar100`。验证过程中也比较了CIFAR-100的0.1，失败配置保留日志。
 4. 等待每个实际运行模型通过收敛检查，再运行 `python -m src.oe_scratch_select`，按开发准确率门槛、辅助验证MSP排序写入选择锁。
-5. `python -m src.oe_scratch_evaluate`：选定后才评估ID test/SVHN/DTD，另在ID calibration拟合阈值；MSP和Energy成对保存，主表只MSP。
+5. `python -m src.oe_scratch_evaluate`：选定后才评估ID test/SVHN/DTD，另在ID calibration拟合阈值；MSP和Energy成对保存，主表分别展示MSP与Energy。
 6. `python -m src.oe_export_scores`、`python -m src.oe_verify_scores` 导出并独立复核证据；`python -m src.oe_scratch_umap`：10,000张C10全部ID测试图、512维分类前特征、无监督UMAP，标签只上色。
 7. 最终正式版本运行 `python -m src.oe_finalize`：生成 Nature-inspired 图表/PPT、LaTeX报告、讲稿及要求核对；旧 `oe_scratch_materials` 仅为早期草稿生成器，不要用它覆盖最终版。
 8. `python -m src.oe_scratch_package`：生成一个完整的 `deliverables/final_oe_complete.zip`，包含材料、LaTeX、代码、权重与证据并校验。
@@ -48,7 +48,7 @@ parquet来源的不可变commit、大小及SHA256保存在 `references/oe_origin
 
 安装 `pip install -r requirements-check.txt` 后执行 `python -m src.oe_verify_scores`。本地材料使用 `deliverables/oe_final/evidence/scores`，仓库发布版使用 `reports/final/evidence/scores`；命令会自动识别。主评分固定MSP，并分别复核论文口径与历史口径。
 
-最终主讲为6页英文、538词，约5分钟（4–6分钟要求）；另有4页备份、中文逐页提示和问答。提交稿最多2页，仓库链接为 https://github.com/Mr-Wzy56/ml-ood-prediction/tree/final-oe-20261208 。
+最终主讲为6页英文，按约五分钟设计，约5分钟（4–6分钟要求）；另有3页备份、中文逐页提示和问答。提交稿最多2页，仓库链接为 https://github.com/Mr-Wzy56/ml-ood-prediction/tree/final-oe-20261208 。
 
 ## LaTeX 与正式材料重建
 
@@ -57,3 +57,7 @@ parquet来源的不可变commit、大小及SHA256保存在 `references/oe_origin
 本地编译需要TeX Live：`texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra`；PPT渲染需要LibreOffice Impress与Arial或Liberation Sans。`python -m src.oe_finalize`按固定输入重建所有正式材料，`python -m src.oe_delivery_review`检查报告页数、PPT渲染文字、可编辑表格及主结果一致性。完整重建需要完整复现包中的runs证据；仅编辑报告不需要训练环境。
 
 新增 `python -m src.oe_bootstrap` 对已锁定模型作1,000次成对分层bootstrap，量化测试图片抽样下AUROC增量的不确定性。它不重新选模型、不增加训练seed，不替代跨seed验证。结果在 `evidence/bootstrap_results.json` 和补充材料中。
+
+PPT中的全部结果表、权重表和bootstrap表均为真正LaTeX编译后裁切的高清截图，编辑请修改 `latex/tables/*.tex` 后重建。PNG与PDF在 `figures/tables/`，编译溯源及哈希在 `evidence/table_rendering.json`；不使用AI生图绘制表格。
+
+当前版本按要求撤下Energy直方图：报告和PPT仅展示MSP直方图及ID UMAP，主表仍包含独立Energy区块。完整压缩包不包含被撤下的Energy直方图文件。

@@ -1,10 +1,14 @@
-\begin{tabular}{llrrrr}
+\begin{tabular}{llrrrrr}
 \toprule
-Task & Model & SVHN AUROC & FPR95 & DTD AUROC & FPR95 \\
+& & ID & \multicolumn{2}{c}{SVHN} & \multicolumn{2}{c}{DTD} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Task & Model & Acc. (\%) & AUROC $\uparrow$ & FPR95 $\downarrow$ & AUROC $\uparrow$ & FPR95 $\downarrow$ \\
 \midrule
-CIFAR10 & CE & 0.9163 & 0.3151 & 0.9067 & 0.4414 \\
-CIFAR10 & Joint OE & 0.9774 & 0.0581 & 0.9879 & 0.0363 \\
-CIFAR100 & CE & 0.8617 & 0.4289 & 0.7876 & 0.6213 \\
-CIFAR100 & Joint OE & 0.9527 & 0.1883 & 0.8948 & 0.3997 \\
+\multicolumn{7}{l}{\textbf{Energy confidence ($-E$, $T=1$)}} \\
+CIFAR-10 & CE & 94.57 & 0.9163 & 0.3151 & 0.9067 & 0.4414 \\
+CIFAR-10 & Joint OE & 94.22 & \textbf{0.9774} & \textbf{0.0581} & \textbf{0.9879} & \textbf{0.0363} \\
+\addlinespace
+CIFAR-100 & CE & 76.69 & 0.8617 & 0.4289 & 0.7876 & 0.6213 \\
+CIFAR-100 & Joint OE & 75.66 & \textbf{0.9527} & \textbf{0.1883} & \textbf{0.8948} & \textbf{0.3997} \\
 \bottomrule
 \end{tabular}

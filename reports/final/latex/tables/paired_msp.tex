@@ -1,0 +1,14 @@
+\begin{tabular}{llrrrrr}
+\toprule
+& & ID & \multicolumn{2}{c}{SVHN} & \multicolumn{2}{c}{DTD} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Task & Model & Acc. (\%) & AUROC $\uparrow$ & FPR95 $\downarrow$ & AUROC $\uparrow$ & FPR95 $\downarrow$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{MSP}} \\
+CIFAR-10 & CE & 94.57 & 0.9149 & 0.2491 & 0.9029 & 0.3179 \\
+CIFAR-10 & Joint OE & 94.22 & \textbf{0.9763} & \textbf{0.0621} & \textbf{0.9881} & \textbf{0.0364} \\
+\addlinespace
+CIFAR-100 & CE & 76.69 & 0.8238 & 0.4877 & 0.7802 & 0.6008 \\
+CIFAR-100 & Joint OE & 75.66 & \textbf{0.9413} & \textbf{0.2359} & \textbf{0.8822} & \textbf{0.4525} \\
+\bottomrule
+\end{tabular}

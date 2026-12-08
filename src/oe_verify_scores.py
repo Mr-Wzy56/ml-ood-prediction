@@ -19,5 +19,5 @@ def main():
      for key,value in result.items():assert abs(value-info['ood'][dataset][method][key])<1e-12;count+=1
      pm=paper_metrics(a['id_'+method],a[dataset+'_'+method])
      for key,value in pm.items():assert abs(value-info['ood'][dataset][method][key])<1e-12;count+=1
- print(json.dumps(dict(status='PASS',metric_checks=count,main_score='MSP for every model',gpu_required=False,datasets_required=False),indent=2))
+ print(json.dumps(dict(status='PASS',metric_checks=count,selection_score='MSP (original locked selection rule)',verified_scores=['msp','energy'],comparison='CE versus OE within each score only',gpu_required=False,datasets_required=False),indent=2))
 if __name__=='__main__':main()

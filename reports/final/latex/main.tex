@@ -19,31 +19,31 @@
 Zhiyang Wang, Yinfan Chen and Ziyang Xu\hfill Final course project
 \vspace{3pt}
 
-\textbf{Abstract.} We study whether a classifier can reject unfamiliar images while preserving classification performance. Joint Outlier Exposure (OE) improves both AUROC and FPR95 on four CIFAR--OOD benchmark pairs, using the same maximum softmax probability (MSP) score as a converged cross-entropy (CE) baseline. ID test accuracy decreases by 0.35 and 1.03 percentage points. This is an adaptation of an existing method, evaluated with one training seed.
+\textbf{Abstract.} We study whether a classifier can reject unfamiliar images while preserving classification performance. Joint Outlier Exposure (OE) improves both AUROC and FPR95 on four CIFAR--OOD benchmark pairs, when CE and OE are compared with the same score: maximum softmax probability (MSP), or Energy confidence. ID test accuracy decreases by 0.35 and 1.03 percentage points. This is an adaptation of an existing method, evaluated with one training seed.
 
 \section{Problem and method}
-A standard classifier assigns every input to a known class, including images outside its training distribution. We add a rejection decision based on confidence. For $K$ classes, we use the OE objective~\cite{oe}:
+We add confidence-based rejection to a classifier. For $K$ classes, OE~\cite{oe} combines labelled ID classification with a uniform target on auxiliary outliers:
 \begin{equation}
 \mathcal{L}=\underbrace{\mathbb{E}_{(x,y)\sim D_{\rm ID}}[-\log p_\theta(y|x)]}_{\text{classify known images}}
 +\lambda\underbrace{\mathbb{E}_{u\sim D_{\rm aux}}\left[-\frac{1}{K}\sum_{k=1}^K\log p_\theta(k|u)\right]}_{\text{reduce confidence on auxiliary outliers}}.
 \end{equation}
-Both terms are active from the first batch and throughout every epoch. ID and auxiliary examples share one forward pass. The uniform target applies only to auxiliary images; ID images retain their class labels. Joint training from random initialization was also studied in the original paper's Appendix C. We use a different backbone and auxiliary pool, so we do not claim its exact numerical reproduction.
+Both terms are active from the first batch of every epoch, with a shared forward pass. This follows the joint-training setting in the original paper's Appendix C, adapted to our backbone/data rather than its exact numerical setup.
 
 \section{Experimental setup and fair comparison}
-We train separate CIFAR-adapted ResNet-18 models for CIFAR-10 and CIFAR-100. Each official training set is split into 45,000 training, 3,000 development and 2,000 calibration images. All 10,000 official ID test images are evaluated. OOD tests are SVHN (26,032) and DTD (1,880). The author-provided cleaned 300K auxiliary pool retains 299,963 images after removing 37 exact duplicates against CIFAR and auxiliary-validation images. Class-held-out Tiny ImageNet provides auxiliary validation: 17,500 / 16,000 images for the two tasks. Exact deduplication does not establish semantic disjointness.
+Separate CIFAR-adapted ResNet-18 models use CIFAR-10 / CIFAR-100 splits of 45,000 train, 3,000 development and 2,000 calibration images, with all 10,000 ID test images evaluated. OOD tests are SVHN (26,032) and DTD (1,880). The author-provided 300K auxiliary pool retains 299,963 images after removing 37 exact CIFAR/auxiliary-validation duplicates. Tiny ImageNet supplies held-out auxiliary validation (17,500 / 16,000). Deduplication does not prove semantic disjointness.
 
-CE and OE share seed 42, initial parameters, ID batches/augmentations and optimization settings. We use SGD (initial LR 0.1, momentum 0.9, Nesterov, weight decay $5\times10^{-4}$), ID/auxiliary batches 128/256, random crop/flip and mixed precision. A 100-epoch cosine schedule is followed by 20 minimum-LR epochs; all final runs pass a declared training-loss/development plateau check at epoch 120. This is an operational convergence test, not a global-optimum guarantee.
+CE/OE share seed 42, initialization, ID batches and crop/flip augmentation. SGD uses LR 0.1, momentum 0.9, Nesterov and weight decay $5\times10^{-4}$; ID/auxiliary batches are 128/256. All final runs pass the declared training/development plateau check after 100 cosine-schedule epochs and 20 minimum-LR epochs. This is operational convergence, not proof of a global optimum.
 
-For both methods, $\MSP(x)=\max_k p_\theta(k|x)$; low scores indicate OOD~\cite{msp}. CE checkpoints maximize ID development accuracy. OE maximizes auxiliary-validation MSP AUROC subject to development accuracy falling by at most 1 percentage point relative to CE. The frozen choices are $\lambda=0.5$, epoch 80 for CIFAR-10 and $\lambda=0.02$, epoch 120 for CIFAR-100. Each task uses one checkpoint for both OOD tests. The 2,000-image calibration split sets a threshold targeting 95\% ID coverage for the demo. Main FPR95 instead follows OE Section 4.1: ID false alarms at approximately 95\% OOD recall; it is a different operating point.
+For both methods we report $\MSP(x)=\max_k p_\theta(k|x)$~\cite{msp} and Energy confidence~\cite{energy} $-E(x)=\log\sum_k e^{z_k(x)}$ ($T=1$), where $z_k$ are logits. Both scores increase toward ID; compare CE/OE only within the same score block. CE maximizes ID development accuracy. OE maximizes auxiliary-validation MSP AUROC, with development accuracy at most 1 percentage point below CE. Frozen choices are $\lambda=0.5$, epoch 80 for CIFAR-10 and $\lambda=0.02$, epoch 120 for CIFAR-100. Each task uses one checkpoint for both OOD tests and both scores. Calibration targets 95\% ID coverage for the demo. Main FPR95 instead follows OE Section 4.1: ID false alarms at approximately 95\% OOD recall (a different operating point).
 
 \begin{table}[h!]
 \centering\small
-\caption{Final full-test results. Every main comparison uses MSP. AUROC/FPR95 are fractions, while ID accuracy is a percentage. Bold denotes better OOD results within each task.}
+\caption{Full-test results, grouped by score. Compare CE/OE within each score and task only. AUROC/FPR95 are fractions; ID accuracy is a percentage. Bold denotes better OOD results within that group.}
 \input{tables/main_results.tex}
 \end{table}
 
 \section{Results}
-OE improves AUROC and lowers FPR95 in all four comparisons (Table 1). CIFAR-10/DTD AUROC increases from 0.9029 to 0.9881; CIFAR-100/SVHN increases from 0.8238 to 0.9413. ID accuracy falls from 94.57\% to 94.22\%, and from 76.69\% to 75.66\%. The development constraint does not guarantee an identical test cost. A frozen-model paired bootstrap supports positive AUROC gains under image resampling; it does not measure training-seed variability (supplement).
+OE improves AUROC and lowers FPR95 within both scoring rules (Table 1). For MSP, CIFAR-10/DTD AUROC rises from 0.9029 to 0.9881; for Energy, CIFAR-100/SVHN rises from 0.8617 to 0.9527. These are separate same-score comparisons. ID accuracy falls from 94.57\% to 94.22\%, and from 76.69\% to 75.66\%. The development constraint does not guarantee an identical test cost. The supplementary bootstrap checks MSP image-sampling uncertainty, not training-seed variability.
 \newpage
 \section{Visual evidence and demonstration}
 \begin{center}
@@ -53,20 +53,21 @@ OE improves AUROC and lowers FPR95 in all four comparisons (Table 1). CIFAR-10/D
 \vspace{-3pt}
 \begin{center}
 \includegraphics[width=.78\linewidth]{figures/umap_id.pdf}
-\captionof{figure}{\textbf{ID class structure.} All 10,000 CIFAR-10 test images, 512-dimensional classifier-input features and the original unsupervised UMAP fits are retained. True classes only supply colors. Layouts are independent; cluster positions and distances cannot establish detection improvement.}
+\captionof{figure}{\textbf{ID class structure.} All 10,000 CIFAR-10 ID test images and original unsupervised UMAP coordinates are retained. Labels only provide colors. Independent layouts and cluster distances cannot establish OOD improvement.}
 \end{center}
 \vspace{-3pt}
-The presentation begins with an accepted known-class image and a rejected SVHN image. These are deterministically selected illustrative examples (first accepted-correct ID / first rejected OOD); saved indices, scores and calibration threshold make the selection explicit. Aggregate claims use complete test sets, not these examples.
+The presentation includes a known-image accept / SVHN-reject demo (first accepted-correct ID / first rejected OOD; indices and threshold saved). Its UMAP uses all 10,000 CIFAR-10 ID images and 512-D features: labels color points only; independent layouts do not establish OOD performance.
 
 \section{Difficulties, solutions and lessons}
-Our earlier short Energy experiments were inconsistent. We found an inline-comment parsing bug in auxiliary exclusions, corrected it and verified the data counts. We then replaced the short reference with a converged CE baseline. Large OE weights harmed CIFAR-100 classification, motivating validation-guided weight selection and an explicit accuracy constraint. We learned to check data and convergence, compare identical scores, and report detection gains together with classification cost. 
+Early short Energy runs were inconsistent. We fixed an inline-comment bug in auxiliary exclusions, verified counts, and trained a converged CE reference. Large OE weights hurt CIFAR-100 classification, so validation guided the weight and accuracy constraint. We learned to check data and convergence, compare the same score, and report classification cost. 
 
 \section{Scope and reproducibility}
-The final comparison uses one seed, two OOD benchmarks and a course-scale backbone/data setup. Historical test results had already been observed, so the results remain exploratory and do not guarantee detection of arbitrary unknown inputs. Code, fixed splits, selection locks, failed configurations and CPU-checkable score evidence are available at \url{https://github.com/Mr-Wzy56/ml-ood-prediction/tree/final-oe-20261208}. The full local archive additionally contains selected weights and raw logits; datasets are downloaded separately.
+This one-seed study uses two historical OOD benchmarks and our course-scale setup. It is exploratory, without a guarantee on arbitrary unknown inputs. Code, splits and score evidence are at \url{https://github.com/Mr-Wzy56/ml-ood-prediction/tree/final-oe-20261208}. The archive includes selected weights and raw logits; datasets are downloaded separately.
 
 {\footnotesize
-\begin{thebibliography}{2}\setlength{\itemsep}{0pt}
+\begin{thebibliography}{3}\setlength{\itemsep}{0pt}
 \bibitem{oe} D. Hendrycks, M. Mazeika and T. Dietterich. Deep Anomaly Detection with Outlier Exposure. ICLR (2019). \href{https://arxiv.org/abs/1812.04606}{arXiv:1812.04606}.
 \bibitem{msp} D. Hendrycks and K. Gimpel. A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks. ICLR (2017).
+\bibitem{energy} W. Liu, X. Wang, J. D. Owens and Y. Li. Energy-based Out-of-distribution Detection. NeurIPS (2020).
 \end{thebibliography}}
 \end{document}

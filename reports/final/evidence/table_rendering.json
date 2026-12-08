@@ -1,0 +1,52 @@
+{
+  "main_results": {
+    "source": "deliverables/oe_final/latex/tables/main_results.tex",
+    "source_sha256": "6c3790713b1a46c91912f6b2b721c2892e5fd982f060cf99bda54f1f879e5812",
+    "pdf": "deliverables/oe_final/figures/tables/main_results.pdf",
+    "pdf_sha256": "c9d8454dffa5f61549e3362afcb6734109252b64c160f7c054b999ad076794ef",
+    "png": "deliverables/oe_final/figures/tables/main_results.png",
+    "png_sha256": "29da0010997aa181423673db720e0039a0aed618e97f010a7cdef756ac36524a",
+    "origin": "pdfLaTeX typesetting -> PDF crop -> 432 dpi PNG; no image generation",
+    "text": "ID\nSVHN\nDTD\nTask\nModel\nAcc. (%)\nAUROC \u2191\nFPR95 \u2193\nAUROC \u2191\nFPR95 \u2193\nMSP\nCIFAR-10\nCE\n94.57\n0.9149\n0.2491\n0.9029\n0.3179\nCIFAR-10\nJoint OE\n94.22\n0.9763\n0.0621\n0.9881\n0.0364\nCIFAR-100\nCE\n76.69\n0.8238\n0.4877\n0.7802\n0.6008\nCIFAR-100\nJoint OE\n75.66\n0.9413\n0.2359\n0.8822\n0.4525\nEnergy confidence (\u2212E, T = 1)\nCIFAR-10\nCE\n94.57\n0.9163\n0.3151\n0.9067\n0.4414\nCIFAR-10\nJoint OE\n94.22\n0.9774\n0.0581\n0.9879\n0.0363\nCIFAR-100\nCE\n76.69\n0.8617\n0.4289\n0.7876\n0.6213\nCIFAR-100\nJoint OE\n75.66\n0.9527\n0.1883\n0.8948\n0.3997\n"
+  },
+  "paired_msp": {
+    "source": "deliverables/oe_final/latex/tables/paired_msp.tex",
+    "source_sha256": "72e87e7465e926a6b2ae04e8df9bb0d93fbf5838a943b4acbc8f6955b2b875ec",
+    "pdf": "deliverables/oe_final/figures/tables/paired_msp.pdf",
+    "pdf_sha256": "5fc128405622aa9bf6b4e22ac63ab37cef12b50725223cadcf7757c2dcdd8d27",
+    "png": "deliverables/oe_final/figures/tables/paired_msp.png",
+    "png_sha256": "0ff866d0702692761ba7075c4dea002e64f82a1f3a72338bd522d642b7fb5ae5",
+    "origin": "pdfLaTeX typesetting -> PDF crop -> 432 dpi PNG; no image generation",
+    "text": "ID\nSVHN\nDTD\nTask\nModel\nAcc. (%)\nAUROC \u2191\nFPR95 \u2193\nAUROC \u2191\nFPR95 \u2193\nMSP\nCIFAR-10\nCE\n94.57\n0.9149\n0.2491\n0.9029\n0.3179\nCIFAR-10\nJoint OE\n94.22\n0.9763\n0.0621\n0.9881\n0.0364\nCIFAR-100\nCE\n76.69\n0.8238\n0.4877\n0.7802\n0.6008\nCIFAR-100\nJoint OE\n75.66\n0.9413\n0.2359\n0.8822\n0.4525\n"
+  },
+  "paired_energy": {
+    "source": "deliverables/oe_final/latex/tables/paired_energy.tex",
+    "source_sha256": "2be8991a0ae424e2ea867779964f319e810357f9dee95d34c373ec5525d26eea",
+    "pdf": "deliverables/oe_final/figures/tables/paired_energy.pdf",
+    "pdf_sha256": "869bb9d04ef8e622e26d87c042b1be25aca6a67247e4c1b2160b5732566eca73",
+    "png": "deliverables/oe_final/figures/tables/paired_energy.png",
+    "png_sha256": "f850f4cbcc832d414a101699d746bbca784d764fcfac3f59932c3d11072a450a",
+    "origin": "pdfLaTeX typesetting -> PDF crop -> 432 dpi PNG; no image generation",
+    "text": "ID\nSVHN\nDTD\nTask\nModel\nAcc. (%)\nAUROC \u2191\nFPR95 \u2193\nAUROC \u2191\nFPR95 \u2193\nEnergy confidence (\u2212E, T = 1)\nCIFAR-10\nCE\n94.57\n0.9163\n0.3151\n0.9067\n0.4414\nCIFAR-10\nJoint OE\n94.22\n0.9774\n0.0581\n0.9879\n0.0363\nCIFAR-100\nCE\n76.69\n0.8617\n0.4289\n0.7876\n0.6213\nCIFAR-100\nJoint OE\n75.66\n0.9527\n0.1883\n0.8948\n0.3997\n"
+  },
+  "weight_validation": {
+    "source": "deliverables/oe_final/latex/tables/weight_validation.tex",
+    "source_sha256": "75b74bb2d9d59b64c8f7ac46977a3248eb169914050e6ec784c663a5d65c275c",
+    "pdf": "deliverables/oe_final/figures/tables/weight_validation.pdf",
+    "pdf_sha256": "4208cd123361f259aaa7179ed7a4b6d027cd72c45e7148857572640f2c070d64",
+    "png": "deliverables/oe_final/figures/tables/weight_validation.png",
+    "png_sha256": "1d765f18340ff66ce94f6d89c35d5954c80d735c29410b874b5682802b7ffb6c",
+    "origin": "pdfLaTeX typesetting -> PDF crop -> 432 dpi PNG; no image generation",
+    "text": "Task\nConfiguration\nBest ID dev (%)\nSelected epoch\nGate\nCIFAR10\nCE\n95.33\n91\nReference\nCIFAR10\nOE \u03bb = 0.5\n95.13\n80\nSelected\nCIFAR100\nCE\n76.97\n114\nReference\nCIFAR100\nOE \u03bb = 0.02\n76.03\n120\nSelected\nCIFAR100\nOE \u03bb = 0.1\n75.30\n\u2013\nFails 1 pp constraint\nCIFAR100\nOE \u03bb = 0.5\n73.23\n\u2013\nFails 1 pp constraint\n"
+  },
+  "bootstrap": {
+    "source": "deliverables/oe_final/latex/tables/bootstrap.tex",
+    "source_sha256": "5cd0998289f3a0300391b7b614cee526bfe34eae64b4b270a2fe4341a626f0b3",
+    "pdf": "deliverables/oe_final/figures/tables/bootstrap.pdf",
+    "pdf_sha256": "f2ed3b7dd09e4db517833f3e31ef407e5684a5c3a1c057030816606780cce799",
+    "png": "deliverables/oe_final/figures/tables/bootstrap.png",
+    "png_sha256": "669092bece04888465b3e736f298456d889c52f2853c4607c4399a03e7863ce7",
+    "origin": "pdfLaTeX typesetting -> PDF crop -> 432 dpi PNG; no image generation",
+    "text": "ID task\nOOD\n\u2206AUROC\nPaired bootstrap 95% interval\nCIFAR10\nSVHN\n+0.0614\n[+0.0578, +0.0652]\nCIFAR10\nDTD\n+0.0852\n[+0.0782, +0.0921]\nCIFAR100\nSVHN\n+0.1174\n[+0.1129, +0.1220]\nCIFAR100\nDTD\n+0.1020\n[+0.0926, +0.1112]\n"
+  }
+}
