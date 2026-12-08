@@ -31,7 +31,9 @@ def main():
             run=Path(lock['selected'][task][key]).parent;done=json.load(open(run/'completed.json'));assert done['convergence']['converged'] and done['epochs']==120
     boot=json.load(open(D/'evidence/bootstrap_results.json'));assert boot['protocol']['draws']==1000 and all(r['ci95'][0]>0 for r in boot['auroc'])
     for name in ['main','supplement']:
-        log=(D/f'latex/build/{name}.log').read_text();assert 'Overfull' not in log and 'undefined references' not in log
+        log_path=D/f'latex/build/{name}.log'
+        if not log_path.exists():log_path=D/f'evidence/latex_logs/{name}.log'
+        log=log_path.read_text();assert 'Overfull' not in log and 'undefined references' not in log
     review=dict(status='PASS',report_pages=2,latex_compiled=True,latex_editable_tables=4,main_slides=6,backup_slides=4,total_slide_pages=10,target_seconds=300,spoken_words=spec['script_words'],native_editable_ppt_tables=native_tables,rendered_text_complete=True,slide_shapes_within_bounds=True,all_four_pairs_improve=True,bootstrap_draws=1000,bootstrap_scope='test-image sampling only, conditional on one trained seed',more_training_required_for_stated_course_scope=False,remaining_team_actions=['rehearse actual delivery in 4–6 minutes','submit before actual course deadline'],reproducibility='final score checks, focused tests, selection locks and archive manifest supplied')
     test_log=(R/'logs/final_focused_tests.log').read_text();match=re.search(r'Ran (\d+) tests',test_log);assert match and '\nOK' in test_log and 'FAILED' not in test_log;skipped=re.search(r'OK \(skipped=(\d+)\)',test_log);skip_count=int(skipped.group(1)) if skipped else 0;review['focused_tests_passed']=int(match.group(1))-skip_count;review['focused_tests_skipped']=skip_count;review['training_seed']=42
     integrity=json.load(open(R/'data_integrity.json'));assert integrity['status']=='PASS';review['source_data_sha256_verified_files']=len(integrity['verified_files'])

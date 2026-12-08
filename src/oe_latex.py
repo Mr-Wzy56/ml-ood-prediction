@@ -138,6 +138,8 @@ No further training is necessary for the stated course deliverable: both tasks h
     (L/'supplement.tex').write_text(supplement)
     (L/'README.md').write_text('''# Editable LaTeX report\n\n`main.tex` is the canonical two-page submission report. Tables are editable `booktabs` sources in `tables/`; figures are vector PDF. `supplement.tex` is separate supporting evidence, not part of the two-page submission.\n\nCompile locally or upload this entire folder to Overleaf (pdfLaTeX):\n\n```sh\nmkdir -p build\npdflatex -halt-on-error -output-directory=build main.tex\npdflatex -halt-on-error -output-directory=build main.tex\npdflatex -halt-on-error -output-directory=build supplement.tex\n```\n\nRequired TeX packages: geometry, fontenc, mathptmx, amsmath, amssymb, booktabs, graphicx, microtype, caption, hyperref, titlesec (TeX Live latex-base/latex-recommended/latex-extra). No private fonts, bibliography service or shell escape is needed. Tables are generated from frozen evaluation/validation JSON; edit source text normally or rerun `python -m src.oe_latex` from the project root.\n''')
     for name,dest in [('main','Final_Report_OE.pdf'),('supplement','Supplement_OE.pdf')]:shutil.copy2(compile_tex(name),D/dest)
+    logs=D/'evidence/latex_logs';logs.mkdir(parents=True,exist_ok=True)
+    for name in ['main','supplement']:shutil.copy2(L/f'build/{name}.log',logs/f'{name}.log')
     import pymupdf
     pages=len(pymupdf.open(D/'Final_Report_OE.pdf'));print('LaTeX submission pages:',pages)
     assert pages==2,'Adjust report layout before release'
