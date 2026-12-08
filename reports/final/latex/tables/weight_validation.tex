@@ -1,0 +1,12 @@
+\begin{tabular}{llrrl}
+\toprule
+Task & Configuration & Best ID dev (\%) & Selected epoch & Gate \\
+\midrule
+CIFAR10 & CE & 95.33 & 91 & Reference \\
+CIFAR10 & OE $\lambda=0.5$ & 95.13 & 80 & Selected \\
+CIFAR100 & CE & 76.97 & 114 & Reference \\
+CIFAR100 & OE $\lambda=0.02$ & 76.03 & 120 & Selected \\
+CIFAR100 & OE $\lambda=0.1$ & 75.30 & -- & Fails 1 pp constraint \\
+CIFAR100 & OE $\lambda=0.5$ & 73.23 & -- & Fails 1 pp constraint \\
+\bottomrule
+\end{tabular}

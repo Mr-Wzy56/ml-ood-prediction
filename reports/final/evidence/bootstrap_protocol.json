@@ -1,0 +1,14 @@
+{
+  "method": "paired stratified percentile bootstrap; resample ID and OOD separately, sharing indices between CE/OE",
+  "draws": 1000,
+  "seed": 20261208,
+  "confidence": 0.95,
+  "selection": "frozen; no new checkpoint or hyperparameter selection",
+  "scope": "conditional test-image sampling uncertainty only; NOT training-seed variance or external-domain generalization",
+  "sources": {
+    "cifar10-baseline.npz": "95183079335bf5a8644689180345c3299edb37ca5e34ea63e88317eddb25b2fc",
+    "cifar10-oe.npz": "df60a844eb166f9d45de031fbd86b8575d5e3082b5ea50dd242e4e59ae919068",
+    "cifar100-baseline.npz": "c73949ee3726aeb79a0d3d0b1dbd4e85a15aad65045217ea6679832501f4bb9d",
+    "cifar100-oe.npz": "ce5ef4677fc76d6009f9e66bd3635c5c5ff1b52e795d22bae0c37fe8da10047a"
+  }
+}

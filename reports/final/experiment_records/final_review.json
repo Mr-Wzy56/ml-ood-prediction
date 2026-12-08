@@ -1,52 +1,23 @@
 {
   "status": "PASS",
-  "report_pdf_pages": 2,
+  "report_pages": 2,
+  "latex_compiled": true,
+  "latex_editable_tables": 4,
   "main_slides": 6,
-  "backup_slides": 2,
-  "script_words": 514,
+  "backup_slides": 4,
+  "total_slide_pages": 10,
   "target_seconds": 300,
-  "focused_tests_passed": 7,
-  "independent_score_checks": 96,
-  "full_logit_and_hash_checks": 102,
-  "all_four_ood_pairs_improve_both_primary_metrics": true,
-  "single_seed": 42,
-  "main_score": "MSP",
-  "fpr95": "OOD-positive, nearest 95% OOD recall, following OE Section4.1",
-  "manual_visual_review": [
-    "2-page PDF",
-    "MSP distribution figure",
-    "ID UMAP"
+  "spoken_words": 538,
+  "native_editable_ppt_tables": 4,
+  "rendered_text_complete": true,
+  "slide_shapes_within_bounds": true,
+  "all_four_pairs_improve": true,
+  "bootstrap_draws": 1000,
+  "bootstrap_scope": "test-image sampling only, conditional on one trained seed",
+  "more_training_required_for_stated_course_scope": false,
+  "remaining_team_actions": [
+    "rehearse actual delivery in 4\u20136 minutes",
+    "submit before actual course deadline"
   ],
-  "demo_cli_verified": [
-    "ID cat accepted",
-    "SVHN rejected"
-  ],
-  "test_summary": {
-    "cifar10": {
-      "id_accuracy_change_pp": -0.34999999999999476,
-      "ood": {
-        "svhn": {
-          "auroc_change": 0.06137236862323292,
-          "paper_fpr95_change": -0.187
-        },
-        "dtd": {
-          "auroc_change": 0.08520212765957458,
-          "paper_fpr95_change": -0.28150000000000003
-        }
-      }
-    },
-    "cifar100": {
-      "id_accuracy_change_pp": -1.0299999999999976,
-      "ood": {
-        "svhn": {
-          "auroc_change": 0.11744978872157352,
-          "paper_fpr95_change": -0.2518
-        },
-        "dtd": {
-          "auroc_change": 0.10200920212765963,
-          "paper_fpr95_change": -0.1483
-        }
-      }
-    }
-  }
+  "reproducibility": "final score checks, focused tests, selection locks and archive manifest supplied"
 }

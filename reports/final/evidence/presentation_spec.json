@@ -1,0 +1,16 @@
+{
+  "main_slides": 6,
+  "backup_slides": 4,
+  "planned_seconds": [
+    35,
+    65,
+    65,
+    40,
+    30,
+    65
+  ],
+  "total_seconds": 300,
+  "script_words": 538,
+  "style": "Nature-inspired; independent course template, no Nature logo",
+  "editable_tables": true
+}

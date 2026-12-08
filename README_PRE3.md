@@ -1,8 +1,5 @@
 # Pre3：小预算诊断与改进实验
 
-> 仓库发布说明（2026-11-23）：当前源码已同步。已保存的结果与协议在 [reports/pre3/](reports/pre3/)，最终修订的一页报告为 [progress_report3_final.pdf](reports/pre3/progress_report3_final.pdf)。下文 `runs/pre3/` 指 AutoDL 的运行时目录，权重、数据、原始 logits 和 environment_freeze.txt 不包含在 Git 仓库中；检查既有结果可使用 reports/pre3 的静态证据，完整复算需要另行准备数据与历史 checkpoint。报告生成器输出草稿，不能自动替代人工修订的最终报告。
-
-
 本阶段保持 CIFAR ResNet-18、原 45k ID 训练划分和 seed=42。每个新训练变体从同一 Pre2 Standard checkpoint 出发，额外训练 5 epoch。目标是交付相对 Pre2 的可核查进展；强 baseline、多 seed、新 OOD 数据和更多消融留到 Pre4。
 
 ## 环境与数据
@@ -13,7 +10,7 @@ export OMP_NUM_THREADS=4
 export OPENBLAS_NUM_THREADS=4
 ```
 
-参考 `runs/pre3/environment.json` 与 `environment_freeze.txt`。需要已有 CIFAR-10/100、Tiny ImageNet 训练目录、SVHN/DTD parquet。CIFAR 可用 torchvision 获取；Tiny ImageNet train 放入 `data/tiny-imagenet-200/train/`，SVHN/DTD parquet 分别放入 `data/_parquet/svhn_test.parquet` 与 `dtd_test.parquet`。原 AutoDL 实例的数据来源记录在运行归档的 `runs/DATA_PREPARATION.md`，不包含在本代码快照中；下载脚本见 `src/download_datasets.py` 与 `src/prepare_data.py`。不在实验脚本中自动重新下载数据。
+参考 `runs/pre3/environment.json` 与 `environment_freeze.txt`。需要已有 CIFAR-10/100、Tiny ImageNet 训练目录、SVHN/DTD parquet。获取方式见原 README 与 `runs/DATA_PREPARATION.md`。不在实验脚本中自动重新下载数据。
 
 输入 checkpoint：
 

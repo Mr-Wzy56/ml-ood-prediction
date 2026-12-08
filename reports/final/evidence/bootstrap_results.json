@@ -1,0 +1,81 @@
+{
+  "protocol": {
+    "method": "paired stratified percentile bootstrap; resample ID and OOD separately, sharing indices between CE/OE",
+    "draws": 1000,
+    "seed": 20261208,
+    "confidence": 0.95,
+    "selection": "frozen; no new checkpoint or hyperparameter selection",
+    "scope": "conditional test-image sampling uncertainty only; NOT training-seed variance or external-domain generalization",
+    "sources": {
+      "cifar10-baseline.npz": "95183079335bf5a8644689180345c3299edb37ca5e34ea63e88317eddb25b2fc",
+      "cifar10-oe.npz": "df60a844eb166f9d45de031fbd86b8575d5e3082b5ea50dd242e4e59ae919068",
+      "cifar100-baseline.npz": "c73949ee3726aeb79a0d3d0b1dbd4e85a15aad65045217ea6679832501f4bb9d",
+      "cifar100-oe.npz": "ce5ef4677fc76d6009f9e66bd3635c5c5ff1b52e795d22bae0c37fe8da10047a"
+    }
+  },
+  "auroc": [
+    {
+      "task": "cifar10",
+      "ood": "svhn",
+      "baseline_auroc": 0.9149145205900431,
+      "oe_auroc": 0.976286889213276,
+      "change": 0.06137236862323292,
+      "ci95": [
+        0.0578434788913644,
+        0.06524892296020285
+      ]
+    },
+    {
+      "task": "cifar10",
+      "ood": "dtd",
+      "baseline_auroc": 0.9029070212765957,
+      "oe_auroc": 0.9881091489361702,
+      "change": 0.08520212765957447,
+      "ci95": [
+        0.07823080718085104,
+        0.09209297473404257
+      ]
+    },
+    {
+      "task": "cifar100",
+      "ood": "svhn",
+      "baseline_auroc": 0.8238447026736324,
+      "oe_auroc": 0.9412944913952059,
+      "change": 0.11744978872157352,
+      "ci95": [
+        0.1128636575176705,
+        0.12198621254609708
+      ]
+    },
+    {
+      "task": "cifar100",
+      "ood": "dtd",
+      "baseline_auroc": 0.7801777659574468,
+      "oe_auroc": 0.8821869680851064,
+      "change": 0.10200920212765963,
+      "ci95": [
+        0.09262048803191492,
+        0.11118523936170215
+      ]
+    }
+  ],
+  "id_accuracy": [
+    {
+      "task": "cifar10",
+      "change_pp": -0.35000000000000003,
+      "ci95_pp": [
+        -0.7805,
+        0.09
+      ]
+    },
+    {
+      "task": "cifar100",
+      "change_pp": -1.03,
+      "ci95_pp": [
+        -1.7302499999999998,
+        -0.37975000000000025
+      ]
+    }
+  ],
+  "seconds": 2.6728382110595703
+}

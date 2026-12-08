@@ -17,7 +17,9 @@ FPR95 here follows OE Section 4.1: OOD-positive, ID false alarms at approximatel
 
 ## Final report and presentation
 
-See [the two-page report](reports/final/Final_Report_OE.pdf), [editable English slides](reports/final/Final_Presentation_OE.pptx), [five-minute English script](reports/final/5分钟英文讲稿.md), and [Chinese Q&A](reports/final/答辩问答.md). The six main slides cover the full project, accept/reject demo, paired metrics, MSP distributions, ID UMAP, difficulties, solutions and lessons; two extra slides are question backups. Materials are generated locally under `deliverables/oe_final` and published under `reports/final`.
+See [the two-page report](reports/final/Final_Report_OE.pdf), [editable English slides](reports/final/Final_Presentation_OE.pptx), [five-minute English script](reports/final/5分钟英文讲稿.md), and [Chinese Q&A](reports/final/答辩问答.md). The Nature-inspired, editable six main slides cover the full project, accept/reject demo, paired metrics, MSP distributions, ID UMAP, difficulties, solutions and lessons; four extra slides are question backups. Materials are generated locally under `deliverables/oe_final` and published under `reports/final`.
+
+The canonical report is compiled from [editable LaTeX](reports/final/latex/main.tex), including [booktabs tables](reports/final/latex/tables/main_results.tex). Upload the entire `latex` folder to Overleaf and choose pdfLaTeX. A [separate supplement](reports/final/Supplement_OE.pdf) records validation weights, image-bootstrap intervals and the course-requirement check. These checks do not replace multiple training seeds.
 
 ## Reproduce or check
 
@@ -28,7 +30,7 @@ pip install -r requirements-check.txt
 python -m src.oe_verify_scores
 ```
 
-For training, install `requirements-final.txt`, prepare CIFAR/SVHN/DTD/Tiny ImageNet and the author-provided 300K image pool. Run `src.oe_revision_prepare`, then `src.oe_scratch` as documented. Final weights are 0.5 for C10 and 0.02 for C100; all start with OE in the first batch and run through the convergence check. Selection uses ID development accuracy and held-out auxiliary MSP AUROC, with no per-OOD-test model choice. Dataset pixels, large checkpoints and the original paper PDF are omitted from GitHub. The separate full local reproduction archive includes selected weights and raw logits.
+For training, install `requirements-final.txt`, prepare CIFAR/SVHN/DTD/Tiny ImageNet and the author-provided 300K image pool. Run `src.oe_revision_prepare`, then `src.oe_scratch` as documented. Final weights are 0.5 for C10 and 0.02 for C100; all start with OE in the first batch and run through the convergence check. Selection uses ID development accuracy and held-out auxiliary MSP AUROC, with no per-OOD-test model choice. Dataset pixels, large checkpoints and the original paper PDF are omitted from GitHub. The single complete local archive `deliverables/final_oe_complete.zip` includes selected weights and raw logits.
 
 ## Earlier stages and references
 
